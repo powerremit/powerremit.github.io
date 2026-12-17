@@ -50,14 +50,37 @@
   .nav .spacer{flex:1}
   .nav a.mail{padding:8px 14px;min-height:40px;display:inline-flex;align-items:center;border:1.5px solid var(--ink);border-radius:999px;text-decoration:none;font-size:14.5px;font-weight:700;white-space:nowrap}
   .nav a.mail:hover{background:var(--ink);color:var(--bg)}
+  /* 데스크톱에서는 메뉴 묶음을 풀어 기존 한 줄 배치를 그대로 유지합니다. */
+  .nav-menu{display:contents}
+  .nav a.menu-home{display:none}
+  .nav-toggle{display:none}
   section[id]{scroll-margin-top:72px}
   @media (max-width:720px){
-    /* 모바일에서도 메뉴 7개를 모두 보여줍니다. 숨기지 않고 두 줄로 접습니다. */
-    .nav-in{padding:8px 12px;gap:2px 4px;flex-wrap:wrap;row-gap:2px;min-height:0}
+    /* 모바일 헤더에는 홈 버튼과 햄버거 버튼만 보이고, 메뉴는 눌러서 펼칩니다. */
+    .nav-in{padding:0 12px;gap:8px;flex-wrap:nowrap;min-height:56px}
+    .nav-toggle{
+      margin-left:auto;width:44px;height:44px;flex:none;
+      display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;
+      background:transparent;border:1px solid var(--line);border-radius:10px;padding:0;
+    }
+    .nav-toggle span{display:block;width:20px;height:2px;border-radius:2px;background:var(--ink);transition:transform .18s ease,opacity .18s ease}
+    .nav.open .nav-toggle span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+    .nav.open .nav-toggle span:nth-child(2){opacity:0}
+    .nav.open .nav-toggle span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+    .nav-menu{
+      display:none;position:absolute;top:100%;left:0;right:0;
+      flex-direction:column;align-items:stretch;gap:2px;
+      padding:10px 12px calc(14px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+      background:var(--bg);
+      border-bottom:1px solid var(--line);box-shadow:var(--shadow);
+      max-height:calc(100dvh - 56px);overflow-y:auto;
+    }
+    .nav.open .nav-menu{display:flex}
     .nav .spacer{display:none}
-    .nav a.link{padding:7px 8px;min-height:36px;font-size:14px}
-    .nav a.mail{padding:7px 11px;min-height:36px;font-size:14px;margin-left:auto}
-    section[id]{scroll-margin-top:118px}
+    .nav-menu a.link{display:flex;justify-content:flex-start;padding:12px 14px;min-height:48px;font-size:16px;border-radius:10px}
+    .nav a.menu-home{display:flex}
+    .nav-menu a.mail{display:flex;justify-content:center;padding:12px 14px;min-height:48px;font-size:15.5px;margin-top:8px}
+    section[id]{scroll-margin-top:72px}
   }
 
   /* hero */
@@ -198,17 +221,25 @@
 </head>
 <body id="top">
 
-<nav class="nav" aria-label="페이지 목차">
+<nav class="nav" id="siteNav" aria-label="페이지 목차">
   <div class="nav-in">
     <a class="link" href="#top" aria-label="홈 — 메인 페이지 맨 위로">홈</a>
-    <a class="link" href="#how" data-nav="how">일하는 방식</a>
-    <a class="link" href="#cases" data-nav="cases">대표 사례</a>
-    <a class="link" href="#dev" data-nav="dev">개발 경험</a>
-    <a class="link" href="#roles" data-nav="roles">직무별 경험</a>
-    <a class="link" href="#samples" data-nav="samples">샘플 양식</a>
-    <a class="link" href="./resume.html">경력 상세</a>
-    <div class="spacer"></div>
-    <a class="mail" href="mailto:powerremit@naver.com">이메일 보내기</a>
+    <button class="nav-toggle" type="button" id="navToggle" aria-expanded="false" aria-controls="navMenu" aria-label="메뉴 열기">
+      <span aria-hidden="true"></span>
+      <span aria-hidden="true"></span>
+      <span aria-hidden="true"></span>
+    </button>
+    <div class="nav-menu" id="navMenu">
+      <a class="link menu-home" href="#top">홈</a>
+      <a class="link" href="#how" data-nav="how">일하는 방식</a>
+      <a class="link" href="#cases" data-nav="cases">대표 사례</a>
+      <a class="link" href="#dev" data-nav="dev">개발 경험</a>
+      <a class="link" href="#roles" data-nav="roles">직무별 경험</a>
+      <a class="link" href="#samples" data-nav="samples">샘플 양식</a>
+      <a class="link" href="./resume.html">경력 상세</a>
+      <div class="spacer"></div>
+      <a class="mail" href="mailto:powerremit@naver.com">이메일 보내기</a>
+    </div>
   </div>
 </nav>
 
@@ -548,6 +579,37 @@
 
 <script>
 (function(){
+  // 모바일 햄버거 메뉴: 누르면 펼치고, 메뉴를 누르면 닫습니다.
+  var nav = document.getElementById("siteNav");
+  var navToggle = document.getElementById("navToggle");
+  var navMenu = document.getElementById("navMenu");
+  function setNavOpen(open){
+    if(!nav || !navToggle) return;
+    nav.classList.toggle("open", open);
+    navToggle.setAttribute("aria-expanded", open ? "true" : "false");
+    navToggle.setAttribute("aria-label", open ? "메뉴 닫기" : "메뉴 열기");
+  }
+  if(nav && navToggle && navMenu){
+    navToggle.addEventListener("click", function(){
+      setNavOpen(!nav.classList.contains("open"));
+    });
+    navMenu.querySelectorAll("a").forEach(function(a){
+      a.addEventListener("click", function(){ setNavOpen(false); });
+    });
+    document.addEventListener("keydown", function(e){
+      if(e.key === "Escape" && nav.classList.contains("open")){
+        setNavOpen(false);
+        navToggle.focus();
+      }
+    });
+    document.addEventListener("click", function(e){
+      if(nav.classList.contains("open") && !nav.contains(e.target)) setNavOpen(false);
+    });
+    window.addEventListener("resize", function(){
+      if(window.innerWidth > 720) setNavOpen(false);
+    });
+  }
+
   // 이력서 PDF: 아직 파일이 연결되지 않아 자리만 둡니다.
   function resumeClick(noteId){
     var note = document.getElementById(noteId);

@@ -77,12 +77,33 @@
   .nav .spacer{flex:1}
   .nav a.mail{padding:8px 14px;min-height:40px;display:inline-flex;align-items:center;border:1.5px solid var(--ink);border-radius:999px;text-decoration:none;font-size:14.5px;font-weight:700;white-space:nowrap}
   .nav a.mail:hover{background:var(--ink);color:var(--bg)}
+  .nav-toggle{display:none}
   @media (max-width:720px){
-    /* 모바일에서도 메뉴 7개(홈 포함)를 숨기지 않고 두 줄로 접어 전부 보여줍니다. */
-    .nav-in{padding:6px 12px;gap:2px;flex-wrap:wrap;row-gap:2px;min-height:0}
+    /* 모바일: 홈 버튼과 햄버거(가로 작대기 3줄)만 보이고,
+       햄버거를 누르면 메뉴 7개와 이메일 버튼이 아래로 펼쳐집니다. */
+    .nav-in{padding:6px 12px;gap:2px;flex-wrap:wrap;row-gap:0;min-height:56px}
     .nav a.link{padding:8px 7px;font-size:14px}
+    .nav a.link.home{order:1;font-size:15px;padding:8px 10px}
     .nav .spacer{display:none}
-    .nav a.mail{padding:8px 11px;font-size:14px;margin-left:auto}
+    .nav-toggle{
+      order:2;margin-left:auto;width:44px;height:44px;flex:none;
+      display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;
+      background:var(--surface);border:1px solid var(--line);border-radius:10px;color:var(--ink);
+    }
+    .nav-toggle span{display:block;width:20px;height:2px;border-radius:2px;background:currentColor;transition:transform .2s ease,opacity .2s ease}
+    .nav.open .nav-toggle span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+    .nav.open .nav-toggle span:nth-child(2){opacity:0}
+    .nav.open .nav-toggle span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+    .nav-toggle:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+    .nav a.link:not(.home),.nav a.mail{display:none}
+    .nav.open a.link:not(.home){
+      order:3;flex:0 0 100%;display:flex;min-height:48px;
+      padding:10px;font-size:15.5px;border-top:1px solid var(--line);border-radius:0;
+    }
+    .nav.open a.mail{
+      order:4;display:inline-flex;justify-content:center;
+      margin:12px 0 10px;padding:10px 18px;font-size:15px;
+    }
   }
 
   /* hero — 메인 페이지 히어로와 동일 (사진 없이 제목만) */
@@ -274,7 +295,7 @@
     .life-grid{grid-template-columns:1fr 1fr;gap:12px}
     .life-card{padding:20px}
     .life-card p{font-size:14px}
-    section{scroll-margin-top:148px}
+    section{scroll-margin-top:76px}
     .work-head .period{margin-left:0;width:100%}
   }
   @media print{
@@ -287,8 +308,8 @@
 <body>
 
 <nav class="nav" aria-label="페이지 목차">
-  <div class="nav-in">
-    <a class="link" href="./index.html">홈</a>
+  <div class="nav-in" id="nav-menu">
+    <a class="link home" href="./index.html">홈</a>
     <a class="link" href="./index.html#how">일하는 방식</a>
     <a class="link" href="./index.html#cases">대표 사례</a>
     <a class="link" href="./index.html#dev">개발 경험</a>
@@ -297,6 +318,11 @@
     <a class="link active" href="./resume.html" aria-current="page">경력 상세</a>
     <div class="spacer"></div>
     <a class="mail" href="mailto:powerremit@naver.com">이메일 보내기</a>
+    <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="nav-menu" aria-label="메뉴 열기">
+      <span aria-hidden="true"></span>
+      <span aria-hidden="true"></span>
+      <span aria-hidden="true"></span>
+    </button>
   </div>
 </nav>
 
@@ -682,6 +708,32 @@
 
 <script>
 (function(){
+  // Mobile hamburger menu (720px 이하에서만 버튼이 보입니다)
+  var nav = document.querySelector('.nav');
+  var navToggle = document.querySelector('.nav-toggle');
+  if (nav && navToggle) {
+    var setMenu = function(open){
+      nav.classList.toggle('open', open);
+      navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      navToggle.setAttribute('aria-label', open ? '메뉴 닫기' : '메뉴 열기');
+    };
+    navToggle.addEventListener('click', function(){
+      setMenu(!nav.classList.contains('open'));
+    });
+    nav.querySelectorAll('a').forEach(function(a){
+      a.addEventListener('click', function(){ setMenu(false); });
+    });
+    document.addEventListener('keydown', function(e){
+      if (e.key === 'Escape' && nav.classList.contains('open')) {
+        setMenu(false);
+        navToggle.focus();
+      }
+    });
+    window.addEventListener('resize', function(){
+      if (window.innerWidth > 720) setMenu(false);
+    });
+  }
+
   // Active nav highlighting
   var links = document.querySelectorAll('[data-nav]');
   var sections = ['career','roles','strengths','credentials','english','life','contact']
