@@ -41,45 +41,45 @@
   button{font:inherit;cursor:pointer}
   .wrap{max-width:1080px;margin:0 auto;padding:0 24px}
 
-  /* nav — 오버플로 메뉴: 너비에 들어가는 항목은 헤더에 그대로 보이고,
-     넘치는 항목만 햄버거 목록으로 이동합니다(JS가 너비를 재서 나눕니다). */
+  /* nav — 경력 상세(resume) 페이지 헤더와 구성·스타일 동일 (로고 없음) */
   .nav{position:sticky;top:0;z-index:50;background:var(--nav-bg);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-  .nav-in{max-width:1080px;margin:0 auto;padding:0 24px;display:flex;align-items:center;gap:8px;min-height:56px}
-  .nav a.link{padding:8px 10px;min-height:40px;display:inline-flex;align-items:center;text-decoration:none;font-size:15px;font-weight:600;color:var(--ink-2);border-radius:8px;white-space:nowrap;flex:none}
+  .nav-in{max-width:1080px;margin:0 auto;padding:0 24px;display:flex;flex-wrap:wrap;row-gap:0;align-items:center;gap:8px;min-height:56px}
+  .nav a.link{padding:8px 10px;min-height:40px;display:inline-flex;align-items:center;flex:none;text-decoration:none;font-size:15px;font-weight:600;color:var(--ink-2);border-radius:8px;white-space:nowrap}
   .nav a.link:hover{color:var(--ink)}
   .nav a.link.active{color:var(--accent-ink);background:var(--accent-soft)}
-  .nav a:focus-visible,.nav-toggle:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
-  .nav a.mail{padding:8px 14px;min-height:40px;display:inline-flex;align-items:center;border:1.5px solid var(--ink);border-radius:999px;text-decoration:none;font-size:14.5px;font-weight:700;white-space:nowrap;flex:none}
+  .nav .spacer{flex:1;order:1}
+  .nav a.mail{order:2;padding:8px 14px;min-height:40px;display:inline-flex;align-items:center;flex:none;border:1.5px solid var(--ink);border-radius:999px;text-decoration:none;font-size:14.5px;font-weight:700;white-space:nowrap}
   .nav a.mail:hover{background:var(--ink);color:var(--bg)}
-  /* 헤더에 보이는 항목들. JS 실행 전에는 넘치는 부분이 잘려 보이지 않게 가립니다. */
-  .nav-visible{display:flex;align-items:center;gap:8px;flex:1;min-width:0;overflow:hidden}
-  .nav-visible a.mail{margin-left:auto}
-  /* 햄버거 버튼은 넘치는 항목이 있을 때만 보입니다. */
+
+  /* 오버플로 메뉴: 너비에 들어가는 항목은 헤더에 그대로 표시하고,
+     넘치는 항목(.in-overflow, JS가 너비를 재서 지정)만 햄버거
+     (가로 작대기 3줄) 버튼을 눌렀을 때 아래 목록으로 펼쳐집니다.
+     전부 들어가면 햄버거 버튼 자체가 숨겨집니다. */
   .nav-toggle{
-    display:none;width:44px;height:44px;flex:none;
+    display:none;order:3;width:44px;height:44px;flex:none;
     flex-direction:column;align-items:center;justify-content:center;gap:5px;
-    background:transparent;border:1px solid var(--line);border-radius:10px;padding:0;
+    background:var(--surface);border:1px solid var(--line);border-radius:10px;color:var(--ink);
   }
-  .nav.has-overflow .nav-toggle{display:flex}
-  .nav-toggle span{display:block;width:20px;height:2px;border-radius:2px;background:var(--ink);transition:transform .18s ease,opacity .18s ease}
+  .nav.has-overflow .nav-toggle{display:inline-flex}
+  .nav-toggle span{display:block;width:20px;height:2px;border-radius:2px;background:currentColor;transition:transform .2s ease,opacity .2s ease}
   .nav.open .nav-toggle span:nth-child(1){transform:translateY(7px) rotate(45deg)}
   .nav.open .nav-toggle span:nth-child(2){opacity:0}
   .nav.open .nav-toggle span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
-  /* 넘친 항목만 들어가는 펼침 목록 */
-  .nav-menu{
-    display:none;position:absolute;top:100%;left:0;right:0;
-    flex-direction:column;align-items:stretch;gap:2px;
-    padding:10px 12px calc(14px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
-    background:var(--bg);
-    border-bottom:1px solid var(--line);box-shadow:var(--shadow);
-    max-height:calc(100dvh - 56px);overflow-y:auto;
+  .nav-toggle:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  .nav a.link.in-overflow,.nav a.mail.in-overflow{display:none}
+  .nav.open a.link.in-overflow{
+    order:4;flex:0 0 100%;display:flex;align-items:center;min-height:48px;
+    padding:10px;font-size:15.5px;border-top:1px solid var(--line);border-radius:0;
   }
-  .nav.has-overflow.open .nav-menu{display:flex}
-  .nav-menu a.link{display:flex;justify-content:flex-start;padding:12px 14px;min-height:48px;font-size:16px;border-radius:10px}
-  .nav-menu a.mail{display:flex;justify-content:center;padding:12px 14px;min-height:48px;font-size:15.5px;margin:8px 0 0}
+  .nav.open a.mail.in-overflow{
+    order:5;display:inline-flex;justify-content:center;
+    margin:12px 0 10px 10px;padding:10px 18px;font-size:15px;
+  }
   section[id]{scroll-margin-top:72px}
   @media (max-width:720px){
-    .nav-in{padding:0 12px}
+    .nav-in{padding:6px 12px;gap:2px;min-height:56px}
+    .nav a.link{padding:8px 7px;font-size:14px}
+    .nav a.link.home{font-size:15px;padding:8px 10px}
   }
 
   /* hero */
@@ -220,24 +220,22 @@
 </head>
 <body id="top">
 
-<nav class="nav" id="siteNav" aria-label="페이지 목차">
-  <div class="nav-in">
-    <a class="link" id="navHome" href="#top" aria-label="홈 — 메인 페이지 맨 위로">홈</a>
-    <div class="nav-visible" id="navVisible">
-      <a class="link" href="#how" data-nav="how">일하는 방식</a>
-      <a class="link" href="#cases" data-nav="cases">대표 사례</a>
-      <a class="link" href="#dev" data-nav="dev">개발 경험</a>
-      <a class="link" href="#roles" data-nav="roles">직무별 경험</a>
-      <a class="link" href="#samples" data-nav="samples">샘플 양식</a>
-      <a class="link" href="./resume.html">경력 상세</a>
-      <a class="mail" href="mailto:powerremit@naver.com">이메일 보내기</a>
-    </div>
-    <button class="nav-toggle" type="button" id="navToggle" aria-expanded="false" aria-controls="navMenu" aria-label="메뉴 열기">
+<nav class="nav" aria-label="페이지 목차">
+  <div class="nav-in" id="nav-menu">
+    <a class="link home active" href="#top" data-nav="top" aria-current="page" aria-label="홈 — 메인 페이지 맨 위로">홈</a>
+    <a class="link" href="#how" data-nav="how">일하는 방식</a>
+    <a class="link" href="#cases" data-nav="cases">대표 사례</a>
+    <a class="link" href="#dev" data-nav="dev">개발 경험</a>
+    <a class="link" href="#roles" data-nav="roles">직무별 경험</a>
+    <a class="link" href="#samples" data-nav="samples">샘플 양식</a>
+    <a class="link" href="./resume.html">경력 상세</a>
+    <div class="spacer"></div>
+    <a class="mail" href="mailto:powerremit@naver.com">이메일 보내기</a>
+    <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="nav-menu" aria-label="메뉴 열기">
       <span aria-hidden="true"></span>
       <span aria-hidden="true"></span>
       <span aria-hidden="true"></span>
     </button>
-    <div class="nav-menu" id="navMenu"></div>
   </div>
 </nav>
 
@@ -577,90 +575,79 @@
 
 <script>
 (function(){
-  // 오버플로 메뉴: 헤더 너비에 들어가는 항목은 그대로 보이고,
-  // 넘치는 항목만 햄버거 목록으로 옮깁니다. 너비가 바뀌면 다시 계산합니다.
-  var nav = document.getElementById("siteNav");
-  var navHome = document.getElementById("navHome");
-  var navVisible = document.getElementById("navVisible");
-  var navToggle = document.getElementById("navToggle");
-  var navMenu = document.getElementById("navMenu");
-  function setNavOpen(open){
-    if(!nav || !navToggle) return;
-    nav.classList.toggle("open", open);
-    navToggle.setAttribute("aria-expanded", open ? "true" : "false");
-    navToggle.setAttribute("aria-label", open ? "메뉴 닫기" : "메뉴 열기");
-  }
-  if(nav && navHome && navVisible && navToggle && navMenu){
-    var navItems = Array.prototype.slice.call(navVisible.children);
-    var GAP = 8;        // .nav-in / .nav-visible 간격
-    var TOGGLE_W = 44;  // 햄버거 버튼 너비
-
-    function layoutNav(){
-      // 전부 헤더로 되돌린 뒤 실제 너비를 재서 다시 나눕니다.
-      navItems.forEach(function(item){ navVisible.appendChild(item); });
-
-      var navIn = navVisible.parentNode;
+  // Overflow menu: 항목 너비를 재서 헤더에 들어가는 만큼만 표시하고,
+  // 넘치는 항목만 햄버거 버튼 아래 목록으로 보냅니다.
+  // 너비가 바뀌면 다시 계산하고, 전부 들어가면 버튼을 숨깁니다.
+  // (경력 상세 resume 페이지와 같은 방식)
+  var nav = document.querySelector('.nav');
+  var navIn = document.querySelector('.nav-in');
+  var navToggle = document.querySelector('.nav-toggle');
+  if (nav && navIn && navToggle) {
+    var navItems = Array.prototype.slice.call(
+      navIn.querySelectorAll('a.link, a.mail')
+    );
+    var setMenu = function(open){
+      nav.classList.toggle('open', open);
+      navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      navToggle.setAttribute('aria-label', open ? '메뉴 닫기' : '메뉴 열기');
+    };
+    var layoutNav = function(){
+      // 전부 제자리로 되돌린 뒤 자연 너비를 잽니다(같은 프레임 안에서
+      // 끝나므로 화면에 깜빡임은 없습니다). 펼쳐진 상태에서는 넘친
+      // 항목이 한 줄 전체 너비가 되므로, 재는 동안만 접어 둡니다.
+      var wasOpen = nav.classList.contains('open');
+      nav.classList.remove('open');
+      navItems.forEach(function(a){ a.classList.remove('in-overflow'); });
+      nav.classList.remove('has-overflow');
       var style = window.getComputedStyle(navIn);
-      var padX = parseFloat(style.paddingLeft) + parseFloat(style.paddingRight);
-      // 햄버거 버튼이 없을 때 메뉴 항목이 쓸 수 있는 너비
-      var space = navIn.clientWidth - padX - navHome.offsetWidth - GAP;
-      var widths = navItems.map(function(item){ return item.offsetWidth; });
-      var total = widths.reduce(function(sum, w){ return sum + w; }, 0) + GAP * (navItems.length - 1);
-
-      if(total <= space){
-        // 전부 들어가면 햄버거 버튼을 숨깁니다.
-        nav.classList.remove("has-overflow");
-        setNavOpen(false);
+      var gap = parseFloat(style.columnGap) || 0;
+      var avail = navIn.clientWidth
+        - (parseFloat(style.paddingLeft) || 0)
+        - (parseFloat(style.paddingRight) || 0);
+      var widths = navItems.map(function(a){ return a.offsetWidth; });
+      var total = widths.reduce(function(sum, w){ return sum + w; }, 0)
+        + gap * (navItems.length - 1);
+      if (total <= avail) {
+        setMenu(false);
         return;
       }
-      nav.classList.add("has-overflow");
-      // 햄버거 버튼 자리까지 빼고, 왼쪽부터 들어가는 만큼만 남깁니다.
-      var room = space - GAP - TOGGLE_W;
+      nav.classList.add('has-overflow');
+      var toggleWidth = navToggle.offsetWidth || 44;
+      var visible = 0;
       var used = 0;
-      var overflowed = false;
-      navItems.forEach(function(item, i){
-        if(!overflowed){
-          var need = widths[i] + (i > 0 ? GAP : 0);
-          if(used + need <= room){
-            used += need;
-            return;
-          }
-          overflowed = true;
-        }
-        navMenu.appendChild(item);
+      for (var i = 0; i < navItems.length; i++) {
+        // i번째 항목까지 + 항목 사이 간격 + 햄버거 버튼이 들어가는지 확인
+        var candidate = used + widths[i]
+          + gap * visible + gap + toggleWidth;
+        if (candidate > avail) break;
+        used += widths[i];
+        visible++;
+      }
+      if (visible === 0) visible = 1; // 홈은 항상 표시
+      navItems.slice(visible).forEach(function(a){
+        a.classList.add('in-overflow');
       });
-    }
-
-    layoutNav();
-    if(document.fonts && document.fonts.ready) document.fonts.ready.then(layoutNav);
-    var layoutQueued = false;
-    function queueLayout(){
-      if(layoutQueued) return;
-      layoutQueued = true;
-      window.requestAnimationFrame(function(){
-        layoutQueued = false;
-        layoutNav();
-      });
-    }
-    window.addEventListener("resize", queueLayout);
-    window.addEventListener("orientationchange", queueLayout);
-    if("ResizeObserver" in window) new ResizeObserver(queueLayout).observe(nav);
-
-    navToggle.addEventListener("click", function(){
-      setNavOpen(!nav.classList.contains("open"));
+      if (wasOpen) setMenu(true);
+    };
+    navToggle.addEventListener('click', function(){
+      setMenu(!nav.classList.contains('open'));
     });
-    navMenu.addEventListener("click", function(e){
-      if(e.target.closest("a")) setNavOpen(false);
+    nav.querySelectorAll('a').forEach(function(a){
+      a.addEventListener('click', function(){ setMenu(false); });
     });
-    document.addEventListener("keydown", function(e){
-      if(e.key === "Escape" && nav.classList.contains("open")){
-        setNavOpen(false);
+    document.addEventListener('keydown', function(e){
+      if (e.key === 'Escape' && nav.classList.contains('open')) {
+        setMenu(false);
         navToggle.focus();
       }
     });
-    document.addEventListener("click", function(e){
-      if(nav.classList.contains("open") && !nav.contains(e.target)) setNavOpen(false);
-    });
+    layoutNav();
+    window.addEventListener('resize', layoutNav);
+    window.addEventListener('orientationchange', layoutNav);
+    window.addEventListener('load', layoutNav);
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(layoutNav);
+    }
   }
 
   // 이력서 PDF: 아직 파일이 연결되지 않아 자리만 둡니다.
@@ -714,22 +701,65 @@
     reveals.forEach(function(el){ io.observe(el); });
   }
 
-  // 현재 섹션 nav 표시
+  // 현재 섹션 nav 표시 — 맨 위(히어로)에서는 홈이 활성 상태입니다.
   var navLinks = {};
   document.querySelectorAll("[data-nav]").forEach(function(a){ navLinks[a.getAttribute("data-nav")] = a; });
-  if("IntersectionObserver" in window){
-    var spy = new IntersectionObserver(function(entries){
-      entries.forEach(function(e){
-        if(e.isIntersecting){
-          Object.keys(navLinks).forEach(function(k){ navLinks[k].classList.toggle("active", k === e.target.id); });
-        }
-      });
-    }, {rootMargin: "-40% 0px -55% 0px"});
-    ["how","cases","dev","roles","samples"].forEach(function(id){
-      var s = document.getElementById(id);
-      if(s) spy.observe(s);
+  var spySections = ["how","cases","dev","roles","samples"]
+    .map(function(id){ return document.getElementById(id); })
+    .filter(Boolean);
+  function setActiveNav(id){
+    Object.keys(navLinks).forEach(function(k){
+      var on = k === id;
+      navLinks[k].classList.toggle("active", on);
+      if (on) navLinks[k].setAttribute("aria-current", k === "top" ? "page" : "true");
+      else navLinks[k].removeAttribute("aria-current");
     });
   }
+  function updateActiveNav(){
+    // 화면 위쪽 40% 지점을 지나는 섹션을 현재 위치로 봅니다.
+    // 첫 섹션에 닿기 전이면 홈입니다.
+    var probe = window.scrollY + window.innerHeight * 0.4;
+    var current = "top";
+    spySections.forEach(function(sec){
+      if (sec.offsetTop <= probe) current = sec.id;
+    });
+    setActiveNav(current);
+  }
+  // 메뉴를 누르면 그 항목을 바로 활성화하고, 부드럽게 스크롤되는 동안
+  // 지나가는 섹션이 색을 바꾸지 않도록 잠시 잠급니다. 스크롤이 멈추면
+  // 실제 위치 기준으로 다시 맞춥니다(홈을 누르면 맨 위에서 홈 유지).
+  var navLocked = false;
+  var navLockTimer = null;
+  function releaseNavLock(){
+    navLocked = false;
+    navLockTimer = null;
+    updateActiveNav();
+  }
+  Object.keys(navLinks).forEach(function(id){
+    navLinks[id].addEventListener("click", function(){
+      setActiveNav(id);
+      navLocked = true;
+      if (navLockTimer) clearTimeout(navLockTimer);
+      navLockTimer = setTimeout(releaseNavLock, 600);
+    });
+  });
+  var spyQueued = false;
+  window.addEventListener("scroll", function(){
+    if (navLocked) {
+      if (navLockTimer) clearTimeout(navLockTimer);
+      navLockTimer = setTimeout(releaseNavLock, 180);
+      return;
+    }
+    if (spyQueued) return;
+    spyQueued = true;
+    window.requestAnimationFrame(function(){
+      spyQueued = false;
+      if (!navLocked) updateActiveNav();
+    });
+  }, {passive: true});
+  window.addEventListener("resize", function(){ if (!navLocked) updateActiveNav(); });
+  window.addEventListener("load", updateActiveNav);
+  updateActiveNav();
 })();
 </script>
 </body>
