@@ -304,19 +304,31 @@
   .fact-list>div:last-child{border-bottom:0;padding-bottom:0}
   .fact-list dt{font-size:12.5px;font-weight:700;color:var(--muted);margin-bottom:2px}
   .fact-list dd{margin:0;font-size:15.5px;font-weight:650;word-break:keep-all}
+  .cred-wide{grid-column:1/-1}
+  .edu-list{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:0 40px}
+  .edu-list li{padding:11px 0;border-bottom:1px solid var(--line)}
+  .edu-list li:nth-last-child(-n+2){border-bottom:0;padding-bottom:0}
+  .edu-list b{display:block;font-size:15px;font-weight:650;word-break:keep-all;line-height:1.5}
+  .edu-list span{display:block;margin-top:2px;color:var(--muted);font-size:13px;word-break:keep-all}
 
   /* ---------- 영어 ---------- */
   .english{padding:8px 28px}
-  .english .row{display:grid;grid-template-columns:250px 1fr;gap:26px;padding:20px 0;border-bottom:1px solid var(--line);align-items:baseline}
+  .english .row{display:grid;grid-template-columns:minmax(375px,1.2fr) .8fr;gap:26px;padding:20px 0;border-bottom:1px solid var(--line);align-items:baseline}
   .english .row:last-child{border-bottom:0}
-  .english .score{font-size:19px;font-weight:800;letter-spacing:-.01em;word-break:keep-all}
-  .english .score small{display:block;font-size:13px;font-weight:600;color:var(--muted);margin-top:3px}
+  .english .score{font-size:clamp(14px,4vw,19px);font-weight:800;letter-spacing:-.01em;white-space:nowrap}
   .english p{margin:0;color:var(--ink-2);font-size:15px;word-break:keep-all}
 
   /* ---------- 일상 ---------- */
-  .life{padding:26px 28px}
-  .life p{margin:0;font-size:16.5px;color:var(--ink-2);word-break:keep-all;line-height:1.8}
-  .life strong{color:var(--ink)}
+  .life-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .life-card{padding:22px}
+  .life-icon{
+    width:46px;height:46px;border-radius:13px;margin-bottom:14px;
+    background:var(--accent-soft);color:var(--accent-ink);
+    display:flex;align-items:center;justify-content:center;
+  }
+  .life-icon svg{width:24px;height:24px}
+  .life-card h3{margin:0 0 5px;font-size:16.5px;font-weight:800;letter-spacing:-.01em;word-break:keep-all}
+  .life-card p{margin:0;font-size:14px;color:var(--ink-2);word-break:keep-all;line-height:1.65}
 
   /* ---------- 연락처 ---------- */
   .contact{
@@ -354,7 +366,12 @@
     .brand small{display:none}
     .work,.roles,.english{padding-left:20px;padding-right:20px}
     .role{grid-template-columns:1fr;gap:10px;padding:20px 0}
-    .english .row{grid-template-columns:1fr;gap:6px;padding:18px 0}
+    .english .row{grid-template-columns:1fr;gap:4px;padding:18px 0}
+    .edu-list{grid-template-columns:1fr}
+    .edu-list li:nth-last-child(2){border-bottom:1px solid var(--line);padding-bottom:11px}
+    .life-grid{grid-template-columns:1fr 1fr;gap:12px}
+    .life-card{padding:18px}
+    .life-card p{font-size:13.5px}
     .contact{padding:28px 22px}
     .brand{font-size:16px}
     .topbar-in{flex-wrap:wrap;gap:0 12px;padding-top:6px;padding-bottom:6px}
@@ -446,7 +463,7 @@
       <a href="#career" data-nav="career">경력</a>
       <a href="#roles" data-nav="roles">직무별 소개</a>
       <a href="#strengths" data-nav="strengths">역량</a>
-      <a href="#credentials" data-nav="credentials">자격·학력·병역</a>
+      <a href="#credentials" data-nav="credentials">자격·학력·교육</a>
       <a href="#english" data-nav="english">영어</a>
       <a href="#life" data-nav="life">일상</a>
       <a href="#contact" data-nav="contact">연락처</a>
@@ -668,9 +685,9 @@
       </div>
     </section>
 
-    <!-- EDIT: 자격·학력·병역 섹션 시작 -->
+    <!-- EDIT: 자격·학력·병역·교육 섹션 시작 -->
     <section id="credentials">
-      <div class="sec-head"><span class="no">04</span><h2>자격 · 학력 · 병역</h2></div>
+      <div class="sec-head"><span class="no">04</span><h2>자격 · 학력 · 병역 · 교육</h2></div>
       <div class="cred-grid">
         <article class="card cred">
           <h3>자격 <span>6종</span></h3>
@@ -689,11 +706,18 @@
             <div><dt>학력</dt><dd>가천대학교 글로벌캠퍼스 경영학과 졸업 <span style="color:var(--muted);font-weight:600;font-size:13.5px">2009.03 – 2016.03</span></dd></div>
             <div><dt>병역</dt><dd>공군 병장 전역 <span style="color:var(--muted);font-weight:600;font-size:13.5px">2010.09 – 2012.09</span></dd></div>
           </dl>
-          <h3 class="sub">교육 · 연수</h3>
-          <ul class="cert-list">
-            <li><b>AI 활용 교육</b><span>2026.10</span></li>
-            <li><b>엑셀로 배우는 데이터 시각화</b><span>2025.07</span></li>
-            <li><b>AWS 기반 JAVA 웹개발 풀스택 과정</b><span>2022.01 – 2022.06</span></li>
+        </article>
+        <article class="card cred cred-wide">
+          <h3>교육 및 연수 <span>8건</span></h3>
+          <ul class="edu-list">
+            <li><b>여주청년 내 일(JOB) 프로젝트 AI 활용 교육</b><span>여주일자리센터 · 2026.10</span></li>
+            <li><b>3톤 미만 지게차 소형건설기계 조종교육</b><span>제이케이중장비학원 · 2025.10</span></li>
+            <li><b>엑셀로 배우는 데이터 시각화</b><span>경기도평생학습포털 G-SEEK · 2025.07</span></li>
+            <li><b>AWS 기반 JAVA 웹개발 풀스택 과정</b><span>이젠아카데미 · 2022.01 – 2022.06</span></li>
+            <li><b>HTML&amp;CSS 온라인 교육</b><span>구름에듀 · 2021.11 – 2021.12</span></li>
+            <li><b>FTA 활용 업종 전문인력 양성</b><span>대한무역투자진흥공사 · 2017.03</span></li>
+            <li><b>유럽 주재원 사관학교</b><span>대한무역투자진흥공사 · 2016.11</span></li>
+            <li><b>캐나다 어학연수 7~8학년</b><span>Stoneybrook Public Elementary School · 2003 – 2005</span></li>
           </ul>
         </article>
       </div>
@@ -704,12 +728,16 @@
       <div class="sec-head"><span class="no">05</span><h2>영어</h2></div>
       <div class="card english">
         <div class="row">
-          <div class="score">TOEIC Speaking Advanced Low<small>Level 7 · 2026년 9월 재취득</small></div>
-          <p>TOEIC은 895점(2016년 3월 취득)을 받았습니다.</p>
+          <div class="score">TOEIC Speaking Advanced Low (Level 7)</div>
+          <p>2026년 9월 재취득</p>
+        </div>
+        <div class="row">
+          <div class="score">TOEIC 895점</div>
+          <p>2016.03 취득</p>
         </div>
         <div class="row">
           <div class="score">업무 영어</div>
-          <p>유학업 운영 중 해외 파트너와 매일 영어로 이메일과 메신저를 주고받으며 일했습니다.</p>
+          <p>해외 파트너와 영어로 이메일·메신저 커뮤니케이션</p>
         </div>
       </div>
     </section>
@@ -717,10 +745,37 @@
     <!-- EDIT: 일상 섹션 시작 -->
     <section id="life">
       <div class="sec-head"><span class="no">06</span><h2>일상</h2></div>
-      <div class="card life">
-        <p>일 밖에서는 <strong>러닝과 등산, 프리웨이트 운동</strong>으로 몸을 움직이고,
-          직접 <strong>요리</strong>해 먹는 시간과 천천히 내리는 <strong>핸드드립 커피</strong>를 좋아합니다.
-          요즘은 <strong>AI를 업무와 일상에 어떻게 활용할 수 있을지</strong>에도 관심이 많습니다.</p>
+      <div class="life-grid">
+        <article class="card life-card">
+          <div class="life-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="14.5" cy="4.5" r="1.8"/><path d="m12.5 8-2.8 3.2 2 2.3.8 4"/><path d="m9.7 11.2-3.2 1.3-2 3"/><path d="m11.7 13.5-3 2-1.2 4"/><path d="m12.5 8 2.8 1.8 3-.3"/></svg></div>
+          <h3>러닝</h3>
+          <p>꾸준히 달리며 체력과 컨디션을 관리합니다.</p>
+        </article>
+        <article class="card life-card">
+          <div class="life-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 20 6.5-11 4 6L16 11l5 9Z"/><path d="M9.5 9 8 11.5M16 11l-1.4 2.2"/></svg></div>
+          <h3>등산</h3>
+          <p>산을 오르며 몸을 움직이고 머리를 식힙니다.</p>
+        </article>
+        <article class="card life-card">
+          <div class="life-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 6.5v11M3.5 9v6M17.5 6.5v11M20.5 9v6M6.5 12h11"/></svg></div>
+          <h3>프리웨이트 운동</h3>
+          <p>바벨과 덤벨로 근력 운동을 합니다.</p>
+        </article>
+        <article class="card life-card">
+          <div class="life-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3v7a2 2 0 0 0 2 2h0a2 2 0 0 0 2-2V3"/><path d="M7 3v18"/><path d="M17 3c-1.7 1.8-2.5 4.2-2.5 7 0 2 .8 3 2.5 3v8"/><path d="M17 3v10"/></svg></div>
+          <h3>요리</h3>
+          <p>직접 요리해 먹는 시간을 좋아합니다.</p>
+        </article>
+        <article class="card life-card">
+          <div class="life-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12l-2.2 5H8.2Z"/><path d="M12 10.5v1.5"/><path d="M5 14h11v3.5A3.5 3.5 0 0 1 12.5 21h-4A3.5 3.5 0 0 1 5 17.5Z"/><path d="M16 15h1.2a2.3 2.3 0 0 1 0 4.6H16"/></svg></div>
+          <h3>핸드드립 커피</h3>
+          <p>천천히 커피를 내리는 시간을 즐깁니다.</p>
+        </article>
+        <article class="card life-card">
+          <div class="life-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M10 7V4M14 7V4M10 20v-3M14 20v-3M7 10H4M7 14H4M20 10h-3M20 14h-3"/><circle cx="12" cy="12" r="1.6"/></svg></div>
+          <h3>AI 활용 관심</h3>
+          <p>AI를 업무와 일상에 어떻게 활용할지 관심이 많습니다.</p>
+        </article>
       </div>
     </section>
 
