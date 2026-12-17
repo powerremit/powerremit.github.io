@@ -214,8 +214,9 @@
   footer .f-title{font-size:clamp(26px,4vw,36px);font-weight:800;letter-spacing:-.02em;margin:0 0 10px;line-height:1.3}
   footer p{color:var(--ink-2);margin:0 0 26px;max-width:40em}
   footer .fine{margin:36px 0 0;font-size:14px;color:var(--ink-3)}
-  footer .visitor-counter{margin:24px 0 0;text-align:center}
-  footer .visitor-counter img{display:inline-block;max-width:100%;height:auto;vertical-align:middle}
+  footer .visitor-counter{margin:24px 0 0;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px}
+  footer .visitor-counter img{display:block;max-width:100%;height:20px;width:auto;visibility:hidden}
+  footer .visitor-counter img.loaded{visibility:visible}
 
   /* 콘텐츠는 스크롤 위치와 관계없이 항상 표시됩니다. */
 </style>
@@ -572,8 +573,9 @@
     </div>
     <p class="note" id="resumeNote2" role="status" style="margin:14px 0 0;font-size:14.5px;color:var(--ink-3);min-height:1.5em"></p>
     <p class="fine">방지원 · 운영·경영지원</p>
-    <div class="visitor-counter">
-      <img src="https://hits.seeyoufarm.com/api/count/incr/badge.svg?url=https%3A%2F%2Fpowerremit.github.io%2F&count_bg=%230E6E63&title_bg=%2312263D&icon=&icon_color=%23E7E7E7&title=TODAY+%2F+TOTAL&edge_flat=false" alt="방문자 수 today / total" loading="lazy">
+    <div class="visitor-counter" aria-label="방문자 수">
+      <img id="visitorToday" alt="오늘 방문자 수">
+      <img id="visitorTotal" alt="전체 방문자 수">
     </div>
   </div>
 </footer>
@@ -765,6 +767,29 @@
   window.addEventListener("resize", function(){ if (!navLocked) updateActiveNav(); });
   window.addEventListener("load", updateActiveNav);
   updateActiveNav();
+
+  // 방문자 카운터 (myhits 배지): TOTAL은 사이트 주소 기준 누적,
+  // TODAY는 식별자에 한국 시간 오늘 날짜(YYYYMMDD)를 붙여 날짜가
+  // 바뀌면 새 카운터가 시작되도록 합니다.
+  var todayBadge = document.getElementById("visitorToday");
+  var totalBadge = document.getElementById("visitorTotal");
+  if (todayBadge && totalBadge) {
+    [todayBadge, totalBadge].forEach(function(img){
+      img.addEventListener("load", function(){ img.classList.add("loaded"); });
+      img.addEventListener("error", function(){ img.style.display = "none"; });
+    });
+    var kstParts = {};
+    new Intl.DateTimeFormat("en-US", {
+      timeZone: "Asia/Seoul", year: "numeric", month: "2-digit", day: "2-digit"
+    }).formatToParts(new Date()).forEach(function(part){
+      kstParts[part.type] = part.value;
+    });
+    var todayKey = kstParts.year + kstParts.month + kstParts.day;
+    todayBadge.src = "https://myhits.vercel.app/api/hit/powerremit-" + todayKey
+      + "?color=%230e6e63&label=TODAY&size=small";
+    totalBadge.src = "https://myhits.vercel.app/api/hit/https%3A%2F%2Fpowerremit.github.io%2F"
+      + "?color=%230e6e63&label=TOTAL&size=small";
+  }
 })();
 </script>
 </body>
