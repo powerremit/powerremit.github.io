@@ -50,11 +50,14 @@
   .nav .spacer{flex:1}
   .nav a.mail{padding:8px 14px;min-height:40px;display:inline-flex;align-items:center;border:1.5px solid var(--ink);border-radius:999px;text-decoration:none;font-size:14.5px;font-weight:700;white-space:nowrap}
   .nav a.mail:hover{background:var(--ink);color:var(--bg)}
+  section[id]{scroll-margin-top:72px}
   @media (max-width:720px){
-    .nav a.link.hide-m{display:none}
-    .nav-in{padding:6px 14px;gap:2px;flex-wrap:wrap;row-gap:2px}
-    .nav a.link{padding:8px 6px;font-size:14px}
-    .nav a.mail{padding:8px 11px;font-size:14px}
+    /* 모바일에서도 메뉴 7개를 모두 보여줍니다. 숨기지 않고 두 줄로 접습니다. */
+    .nav-in{padding:8px 12px;gap:2px 4px;flex-wrap:wrap;row-gap:2px;min-height:0}
+    .nav .spacer{display:none}
+    .nav a.link{padding:7px 8px;min-height:36px;font-size:14px}
+    .nav a.mail{padding:7px 11px;min-height:36px;font-size:14px;margin-left:auto}
+    section[id]{scroll-margin-top:118px}
   }
 
   /* hero */
@@ -200,8 +203,8 @@
     <a class="link" href="#top" aria-label="홈 — 메인 페이지 맨 위로">홈</a>
     <a class="link" href="#how" data-nav="how">일하는 방식</a>
     <a class="link" href="#cases" data-nav="cases">대표 사례</a>
-    <a class="link hide-m" href="#dev" data-nav="dev">개발 경험</a>
-    <a class="link hide-m" href="#roles" data-nav="roles">직무별 경험</a>
+    <a class="link" href="#dev" data-nav="dev">개발 경험</a>
+    <a class="link" href="#roles" data-nav="roles">직무별 경험</a>
     <a class="link" href="#samples" data-nav="samples">샘플 양식</a>
     <a class="link" href="./resume.html">경력 상세</a>
     <div class="spacer"></div>

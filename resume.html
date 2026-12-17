@@ -78,10 +78,11 @@
   .nav a.mail{padding:8px 14px;min-height:40px;display:inline-flex;align-items:center;border:1.5px solid var(--ink);border-radius:999px;text-decoration:none;font-size:14.5px;font-weight:700;white-space:nowrap}
   .nav a.mail:hover{background:var(--ink);color:var(--bg)}
   @media (max-width:720px){
-    .nav a.link.hide-m{display:none}
-    .nav-in{padding:6px 14px;gap:2px;flex-wrap:wrap;row-gap:2px}
-    .nav a.link{padding:8px 6px;font-size:14px}
-    .nav a.mail{padding:8px 11px;font-size:14px}
+    /* 모바일에서도 메뉴 7개(홈 포함)를 숨기지 않고 두 줄로 접어 전부 보여줍니다. */
+    .nav-in{padding:6px 12px;gap:2px;flex-wrap:wrap;row-gap:2px;min-height:0}
+    .nav a.link{padding:8px 7px;font-size:14px}
+    .nav .spacer{display:none}
+    .nav a.mail{padding:8px 11px;font-size:14px;margin-left:auto}
   }
 
   /* hero — 메인 페이지 히어로와 동일 (사진 없이 제목만) */
@@ -273,7 +274,7 @@
     .life-grid{grid-template-columns:1fr 1fr;gap:12px}
     .life-card{padding:20px}
     .life-card p{font-size:14px}
-    section{scroll-margin-top:110px}
+    section{scroll-margin-top:148px}
     .work-head .period{margin-left:0;width:100%}
   }
   @media print{
@@ -290,8 +291,8 @@
     <a class="link" href="./index.html">홈</a>
     <a class="link" href="./index.html#how">일하는 방식</a>
     <a class="link" href="./index.html#cases">대표 사례</a>
-    <a class="link hide-m" href="./index.html#dev">개발 경험</a>
-    <a class="link hide-m" href="./index.html#roles">직무별 경험</a>
+    <a class="link" href="./index.html#dev">개발 경험</a>
+    <a class="link" href="./index.html#roles">직무별 경험</a>
     <a class="link" href="./index.html#samples">샘플 양식</a>
     <a class="link active" href="./resume.html" aria-current="page">경력 상세</a>
     <div class="spacer"></div>
