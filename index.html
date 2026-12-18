@@ -215,8 +215,11 @@
   footer p{color:var(--ink-2);margin:0 0 26px;max-width:40em}
   footer .fine{margin:36px 0 0;font-size:14px;color:var(--ink-3)}
   footer .visitor-counter{margin:24px 0 0;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px}
-  footer .visitor-counter img{display:block;max-width:100%;height:20px;width:auto;visibility:hidden}
-  footer .visitor-counter img.loaded{visibility:visible}
+  footer .visitor-pill{display:inline-flex;align-items:center;gap:7px;background:var(--accent-soft);color:var(--ink-3);font-size:12.5px;font-weight:600;line-height:1.4;padding:4px 12px;border-radius:999px}
+  footer .visitor-pill[hidden]{display:none}
+  footer .visitor-pill .visitor-numbers{font-variant-numeric:tabular-nums;letter-spacing:.01em}
+  footer .visitor-counter img{display:block;max-width:100%;height:18px;width:auto}
+  footer .visitor-counter img[hidden]{display:none}
 
   /* 콘텐츠는 스크롤 위치와 관계없이 항상 표시됩니다. */
 </style>
@@ -573,9 +576,12 @@
     </div>
     <p class="note" id="resumeNote2" role="status" style="margin:14px 0 0;font-size:14.5px;color:var(--ink-3);min-height:1.5em"></p>
     <p class="fine">방지원 · 운영·경영지원</p>
-    <div class="visitor-counter" aria-label="방문자 수">
-      <img id="visitorToday" alt="오늘 방문자 수">
-      <img id="visitorTotal" alt="전체 방문자 수">
+    <div class="visitor-counter">
+      <span class="visitor-pill" id="visitorCounter" hidden>
+        <span>오늘방문자수/전체방문자수</span>
+        <span class="visitor-numbers" id="visitorNumbers"></span>
+      </span>
+      <img id="visitorFallback" alt="오늘방문자수/전체방문자수" hidden>
     </div>
   </div>
 </footer>
@@ -768,27 +774,36 @@
   window.addEventListener("load", updateActiveNav);
   updateActiveNav();
 
-  // 방문자 카운터 (myhits 배지): TOTAL은 사이트 주소 기준 누적,
-  // TODAY는 식별자에 한국 시간 오늘 날짜(YYYYMMDD)를 붙여 날짜가
-  // 바뀌면 새 카운터가 시작되도록 합니다.
-  var todayBadge = document.getElementById("visitorToday");
-  var totalBadge = document.getElementById("visitorTotal");
-  if (todayBadge && totalBadge) {
-    [todayBadge, totalBadge].forEach(function(img){
-      img.addEventListener("load", function(){ img.classList.add("loaded"); });
-      img.addEventListener("error", function(){ img.style.display = "none"; });
-    });
-    var kstParts = {};
-    new Intl.DateTimeFormat("en-US", {
-      timeZone: "Asia/Seoul", year: "numeric", month: "2-digit", day: "2-digit"
-    }).formatToParts(new Date()).forEach(function(part){
-      kstParts[part.type] = part.value;
-    });
-    var todayKey = kstParts.year + kstParts.month + kstParts.day;
-    todayBadge.src = "https://myhits.vercel.app/api/hit/powerremit-" + todayKey
-      + "?color=%230e6e63&label=TODAY&size=small";
-    totalBadge.src = "https://myhits.vercel.app/api/hit/https%3A%2F%2Fpowerremit.github.io%2F"
-      + "?color=%230e6e63&label=TOTAL&size=small";
+  // 방문자 카운터: myhits 배지 SVG를 한 번만 호출해 그 안의
+  // "오늘 / 전체" 숫자를 파싱하고, 페이지 디자인에 맞는 작은
+  // 연초록 알약으로 직접 표시합니다. 호출·파싱에 실패하면
+  // 배지 이미지를 그대로 보여주는 것으로 폴백합니다.
+  var visitorCounter = document.getElementById("visitorCounter");
+  var visitorNumbers = document.getElementById("visitorNumbers");
+  var visitorFallback = document.getElementById("visitorFallback");
+  if (visitorCounter && visitorNumbers && visitorFallback) {
+    var counterUrl = "https://myhits.vercel.app/api/hit/https%3A%2F%2Fpowerremit.github.io%2F";
+    var showFallback = function(){
+      visitorFallback.addEventListener("error", function(){
+        visitorFallback.hidden = true;
+      });
+      visitorFallback.src = counterUrl
+        + "?color=%230e6e63&label=%EC%98%A4%EB%8A%98%2F%EC%A0%84%EC%B2%B4&size=small";
+      visitorFallback.hidden = false;
+    };
+    fetch(counterUrl, {cache: "no-store"})
+      .then(function(res){
+        if (!res.ok) throw new Error("counter request failed");
+        return res.text();
+      })
+      .then(function(svg){
+        var text = svg.replace(/<[^>]*>/g, " ");
+        var match = text.match(/(\d[\d,]*)\s*\/\s*(\d[\d,]*)/);
+        if (!match) throw new Error("counter numbers not found");
+        visitorNumbers.textContent = match[1] + " / " + match[2];
+        visitorCounter.hidden = false;
+      })
+      .catch(showFallback);
   }
 })();
 </script>
