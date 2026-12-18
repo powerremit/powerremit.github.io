@@ -214,11 +214,8 @@
   footer .f-title{font-size:clamp(26px,4vw,36px);font-weight:800;letter-spacing:-.02em;margin:0 0 10px;line-height:1.3}
   footer p{color:var(--ink-2);margin:0 0 26px;max-width:40em}
   footer .fine{margin:36px 0 0;font-size:14px;color:var(--ink-3)}
-  footer .visitor-counter{margin:24px 0 0;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px}
-  footer .visitor-pill{display:inline-flex;flex-direction:column;align-items:center;gap:1px;background:var(--accent-soft);color:var(--ink-3);font-size:12.5px;font-weight:600;line-height:1.5;padding:6px 16px;border-radius:14px;text-align:center}
-  footer .visitor-pill[hidden]{display:none}
-  footer .visitor-pill .visitor-line{display:block}
-  footer .visitor-pill .visitor-numbers{font-variant-numeric:tabular-nums;letter-spacing:.01em}
+  footer .visitor-counter{margin:24px 0 0;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:4px}
+  footer .visitor-counter img{display:block;height:18px;width:auto}
 
   /* 콘텐츠는 스크롤 위치와 관계없이 항상 표시됩니다. */
 </style>
@@ -576,10 +573,8 @@
     <p class="note" id="resumeNote2" role="status" style="margin:14px 0 0;font-size:14.5px;color:var(--ink-3);min-height:1.5em"></p>
     <p class="fine">방지원 · 운영·경영지원</p>
     <div class="visitor-counter">
-      <span class="visitor-pill" id="visitorCounter" hidden>
-        <span class="visitor-line">Today <span class="visitor-numbers" id="visitorToday"></span></span>
-        <span class="visitor-line">Total <span class="visitor-numbers" id="visitorTotal"></span></span>
-      </span>
+      <img id="visitorTodayBadge" alt="Today 방문자수" height="18" />
+      <img src="https://visitor-badge.laobi.icu/badge?page_id=powerremit.github.io&amp;left_text=Total&amp;left_color=%23555555&amp;right_color=%238fc1a9" alt="Total 방문자수" height="18" />
     </div>
   </div>
 </footer>
@@ -772,59 +767,20 @@
   window.addEventListener("load", updateActiveNav);
   updateActiveNav();
 
-  // 방문자 카운터: myhits 배지 SVG를 CORS 프록시 경유로 호출해
-  // 그 안의 "오늘 / 전체" 숫자를 파싱하고, 페이지 디자인에 맞는
-  // 작은 연초록 알약으로 Today / Total 두 줄로 직접 표시합니다.
-  // 프록시가 간헐적으로 실패하므로 allorigins로 최대 4회(2초 간격)
-  // 재시도하고, 그래도 안 되면 codetabs 프록시로 한 번 더 시도합니다.
-  // 재시도할 때마다 카운터가 오를 수 있으니, 응답 본문에 숫자 패턴이
-  // 있을 때만 성공으로 처리하고, 전부 실패하면 숨긴 채 둡니다.
-  var visitorCounter = document.getElementById("visitorCounter");
-  var visitorToday = document.getElementById("visitorToday");
-  var visitorTotal = document.getElementById("visitorTotal");
-  if (visitorCounter && visitorToday && visitorTotal) {
-    var counterUrl = "https://myhits.vercel.app/api/hit/https%3A%2F%2Fpowerremit.github.io%2F";
-    var allOriginsUrl = "https://api.allorigins.win/raw?url=" + encodeURIComponent(counterUrl);
-    var codetabsUrl = "https://api.codetabs.com/v1/proxy?quest=" + counterUrl;
-
-    function fetchCounter(url){
-      return fetch(url, {cache: "no-store"})
-        .then(function(res){
-          if (!res.ok) throw new Error("counter request failed");
-          return res.text();
-        })
-        .then(function(svg){
-          var text = svg.replace(/<[^>]*>/g, " ");
-          var match = text.match(/(\d[\d,]*)\s*\/\s*(\d[\d,]*)/);
-          if (!match) throw new Error("counter numbers not found");
-          return match;
-        });
-    }
-
-    function showCounter(match){
-      visitorToday.textContent = match[1];
-      visitorTotal.textContent = match[2];
-      visitorCounter.hidden = false;
-    }
-
-    function tryAllOrigins(attempt){
-      return fetchCounter(allOriginsUrl).then(showCounter, function(err){
-        if (attempt >= 4) throw err;
-        return new Promise(function(resolve){
-          setTimeout(resolve, 2000);
-        }).then(function(){
-          return tryAllOrigins(attempt + 1);
-        });
-      });
-    }
-
-    tryAllOrigins(1)
-      .catch(function(){
-        return fetchCounter(codetabsUrl).then(showCounter);
-      })
-      .catch(function(){
-        visitorCounter.hidden = true;
-      });
+  // 방문자 카운터: visitor-badge 배지 이미지를 불러올 때마다 카운트됩니다.
+  // Today 배지는 Asia/Seoul 기준 오늘 날짜를 page_id에 붙여 날짜별로 세고,
+  // Total 배지는 고정 page_id로 전체 누적수를 셉니다.
+  var visitorTodayBadge = document.getElementById("visitorTodayBadge");
+  if (visitorTodayBadge) {
+    var parts = {};
+    new Intl.DateTimeFormat("en-US", {
+      timeZone: "Asia/Seoul", year: "numeric", month: "2-digit", day: "2-digit"
+    }).formatToParts(new Date()).forEach(function(part){
+      parts[part.type] = part.value;
+    });
+    var todayId = parts.year + parts.month + parts.day;
+    visitorTodayBadge.src = "https://visitor-badge.laobi.icu/badge?page_id=powerremit.github.io-"
+      + todayId + "&left_text=Today&left_color=%23555555&right_color=%238fc1a9";
   }
 })();
 </script>
