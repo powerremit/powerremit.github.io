@@ -215,8 +215,9 @@
   footer p{color:var(--ink-2);margin:0 0 26px;max-width:40em}
   footer .fine{margin:36px 0 0;font-size:14px;color:var(--ink-3)}
   footer .visitor-counter{margin:24px 0 0;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px}
-  footer .visitor-pill{display:inline-flex;align-items:center;gap:7px;background:var(--accent-soft);color:var(--ink-3);font-size:12.5px;font-weight:600;line-height:1.4;padding:4px 12px;border-radius:999px}
+  footer .visitor-pill{display:inline-flex;flex-direction:column;align-items:center;gap:1px;background:var(--accent-soft);color:var(--ink-3);font-size:12.5px;font-weight:600;line-height:1.5;padding:6px 16px;border-radius:14px;text-align:center}
   footer .visitor-pill[hidden]{display:none}
+  footer .visitor-pill .visitor-line{display:block}
   footer .visitor-pill .visitor-numbers{font-variant-numeric:tabular-nums;letter-spacing:.01em}
 
   /* 콘텐츠는 스크롤 위치와 관계없이 항상 표시됩니다. */
@@ -576,8 +577,8 @@
     <p class="fine">방지원 · 운영·경영지원</p>
     <div class="visitor-counter">
       <span class="visitor-pill" id="visitorCounter" hidden>
-        <span>오늘방문자수/전체방문자수</span>
-        <span class="visitor-numbers" id="visitorNumbers"></span>
+        <span class="visitor-line">Today <span class="visitor-numbers" id="visitorToday"></span></span>
+        <span class="visitor-line">Total <span class="visitor-numbers" id="visitorTotal"></span></span>
       </span>
     </div>
   </div>
@@ -776,8 +777,9 @@
   // 맞는 작은 연초록 알약으로 직접 표시합니다. 프록시 호출·파싱에
   // 실패하면 배지 이미지로 폴백하지 않고 카운터를 숨긴 채 둡니다.
   var visitorCounter = document.getElementById("visitorCounter");
-  var visitorNumbers = document.getElementById("visitorNumbers");
-  if (visitorCounter && visitorNumbers) {
+  var visitorToday = document.getElementById("visitorToday");
+  var visitorTotal = document.getElementById("visitorTotal");
+  if (visitorCounter && visitorToday && visitorTotal) {
     var counterUrl = "https://myhits.vercel.app/api/hit/https%3A%2F%2Fpowerremit.github.io%2F";
     var proxyUrl = "https://api.allorigins.win/raw?url=" + encodeURIComponent(counterUrl);
     fetch(proxyUrl, {cache: "no-store"})
@@ -789,7 +791,8 @@
         var text = svg.replace(/<[^>]*>/g, " ");
         var match = text.match(/(\d[\d,]*)\s*\/\s*(\d[\d,]*)/);
         if (!match) throw new Error("counter numbers not found");
-        visitorNumbers.textContent = match[1] + " / " + match[2];
+        visitorToday.textContent = match[1];
+        visitorTotal.textContent = match[2];
         visitorCounter.hidden = false;
       })
       .catch(function(){
