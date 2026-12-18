@@ -218,8 +218,6 @@
   footer .visitor-pill{display:inline-flex;align-items:center;gap:7px;background:var(--accent-soft);color:var(--ink-3);font-size:12.5px;font-weight:600;line-height:1.4;padding:4px 12px;border-radius:999px}
   footer .visitor-pill[hidden]{display:none}
   footer .visitor-pill .visitor-numbers{font-variant-numeric:tabular-nums;letter-spacing:.01em}
-  footer .visitor-counter img{display:block;max-width:100%;height:18px;width:auto}
-  footer .visitor-counter img[hidden]{display:none}
 
   /* 콘텐츠는 스크롤 위치와 관계없이 항상 표시됩니다. */
 </style>
@@ -581,7 +579,6 @@
         <span>오늘방문자수/전체방문자수</span>
         <span class="visitor-numbers" id="visitorNumbers"></span>
       </span>
-      <img id="visitorFallback" alt="오늘방문자수/전체방문자수" hidden>
     </div>
   </div>
 </footer>
@@ -774,24 +771,16 @@
   window.addEventListener("load", updateActiveNav);
   updateActiveNav();
 
-  // 방문자 카운터: myhits 배지 SVG를 한 번만 호출해 그 안의
-  // "오늘 / 전체" 숫자를 파싱하고, 페이지 디자인에 맞는 작은
-  // 연초록 알약으로 직접 표시합니다. 호출·파싱에 실패하면
-  // 배지 이미지를 그대로 보여주는 것으로 폴백합니다.
+  // 방문자 카운터: myhits 배지 SVG를 CORS 프록시 경유로 한 번만
+  // 호출해 그 안의 "오늘 / 전체" 숫자를 파싱하고, 페이지 디자인에
+  // 맞는 작은 연초록 알약으로 직접 표시합니다. 프록시 호출·파싱에
+  // 실패하면 배지 이미지로 폴백하지 않고 카운터를 숨긴 채 둡니다.
   var visitorCounter = document.getElementById("visitorCounter");
   var visitorNumbers = document.getElementById("visitorNumbers");
-  var visitorFallback = document.getElementById("visitorFallback");
-  if (visitorCounter && visitorNumbers && visitorFallback) {
+  if (visitorCounter && visitorNumbers) {
     var counterUrl = "https://myhits.vercel.app/api/hit/https%3A%2F%2Fpowerremit.github.io%2F";
-    var showFallback = function(){
-      visitorFallback.addEventListener("error", function(){
-        visitorFallback.hidden = true;
-      });
-      visitorFallback.src = counterUrl
-        + "?color=%230e6e63&label=%EC%98%A4%EB%8A%98%2F%EC%A0%84%EC%B2%B4&size=small";
-      visitorFallback.hidden = false;
-    };
-    fetch(counterUrl, {cache: "no-store"})
+    var proxyUrl = "https://api.allorigins.win/raw?url=" + encodeURIComponent(counterUrl);
+    fetch(proxyUrl, {cache: "no-store"})
       .then(function(res){
         if (!res.ok) throw new Error("counter request failed");
         return res.text();
@@ -803,7 +792,9 @@
         visitorNumbers.textContent = match[1] + " / " + match[2];
         visitorCounter.hidden = false;
       })
-      .catch(showFallback);
+      .catch(function(){
+        visitorCounter.hidden = true;
+      });
   }
 })();
 </script>
