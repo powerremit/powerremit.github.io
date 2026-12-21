@@ -569,6 +569,7 @@
     <div class="cta">
       <a class="btn" href="mailto:powerremit@naver.com">powerremit@naver.com</a>
       <button class="btn ghost" type="button" id="resumeBtn2">이력서 PDF</button>
+      <a class="btn ghost" href="./resume.html" aria-label="경력 상세 페이지로 이동"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-3px;margin-right:6px"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M16 13H8"/><path d="M16 17H8"/></svg>경력 상세</a>
     </div>
     <p class="note" id="resumeNote2" role="status" style="margin:14px 0 0;font-size:14.5px;color:var(--ink-3);min-height:1.5em"></p>
     <p class="fine">방지원 · 운영·경영지원</p>
@@ -659,7 +660,7 @@
   // 이력서 PDF: 아직 파일이 연결되지 않아 자리만 둡니다.
   function resumeClick(noteId){
     var note = document.getElementById(noteId);
-    if(note) note.textContent = "이력서 PDF 파일은 아직 연결되지 않았습니다. 필요하시면 이메일로 요청해 주세요.";
+    if(note) note.textContent = "이력서 PDF 파일은 아직 연결되지 않았습니다. 필요하시면 이메일로 요청하시거나 경력상세 페이지를 참고해주시기 바랍니다.";
   }
   var b1 = document.getElementById("resumeBtn");
   var b2 = document.getElementById("resumeBtn2");
