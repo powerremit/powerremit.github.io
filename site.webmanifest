@@ -1,0 +1,16 @@
+{
+  "name": "방지원 — 운영·경영지원",
+  "short_name": "방지원",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#14202e",
+  "theme_color": "#14202e",
+  "icons": [
+    {
+      "src": "favicon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
