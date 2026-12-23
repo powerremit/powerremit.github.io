@@ -237,6 +237,7 @@
     <a class="link" href="#how" data-nav="how">일하는 방식</a>
     <a class="link" href="#cases" data-nav="cases">대표 사례</a>
     <a class="link" href="#dev" data-nav="dev">개발 경험</a>
+        <a class="link" href="#ai" data-nav="ai">AI 실험</a>
     <a class="link" href="#roles" data-nav="roles">직무별 경험</a>
     <a class="link" href="#samples" data-nav="samples">샘플 양식</a>
     <a class="link" href="./resume.html">경력 상세</a>
@@ -408,11 +409,40 @@
     </div>
   </section>
 
+  <!-- AI 실험: 영수증 인식 -->
+  <section id="ai">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="no">04 — AI 실험</p>
+        <h2>영수증을 엑셀로 바꾸는 실험</h2>
+        <p>AI를 활용한 업무 자동화에 흥미가 생겨, 여러 아이디어 중 영수증을 인식해 엑셀로 추출하는 것을 직접 만들어 봤습니다. 하루 동안 도구와 모델을 바꿔 가며 어디까지 되는지 확인한 기록입니다.</p>
+      </div>
+      <div class="dev-grid">
+        <article class="dev-card reveal">
+          <h3>1. OCR 오픈소스 세 가지 비교</h3>
+          <p>제미나이로 SaaS 형태의 간단한 프로그램을 먼저 만들고, 오픈소스 OCR인 RapidOCR, PaddleOCR, Tesseract를 차례로 붙여 봤습니다. Tesseract는 인식률이 떨어져 제외했고, RapidOCR과 PaddleOCR로 테스트했지만 역시 인식률이 좋지 않았습니다. 오픈소스의 한계라고 생각했습니다.</p>
+          <div class="tags"><span>RapidOCR</span><span>PaddleOCR</span><span>Tesseract</span></div>
+        </article>
+        <article class="dev-card reveal">
+          <h3>2. 도구를 바꿔도 결과는 같았다</h3>
+          <p>만드는 도중 제미나이 무료 한도가 끝나, 같은 작업을 클로드로 가져가 테스트했습니다. 결과는 같았습니다. 문제는 코딩 도구가 아니라 OCR 자체의 인식률이라는 것을 확인했습니다. 영수증은 감열지 인쇄에 글꼴이 제각각이라 OCR이 가장 어려워하는 문서 중 하나였습니다.</p>
+          <div class="tags"><span>제미나이</span><span>클로드</span><span>인식률 한계 확인</span></div>
+        </article>
+        <article class="dev-card reveal">
+          <h3>3. 내 PC에 AI 모델을 설치하다</h3>
+          <p>뮤즈와 다른 접근을 논의하다가, 사용량 제한 없이 쓸 수 있는 로컬 AI 모델에 흥미가 생겼습니다. RTX 3070(8GB) PC에 Ollama와 Qwen 비전 모델을 설치해 영수증 사진을 직접 읽혀 봤습니다. OCR보다는 나아졌지만, 8B 모델은 느렸고 인식률도 실무에 바로 쓸 수준은 아니었습니다. PDF는 앱이 직접 읽지 못해, 파이썬으로 변환해 보내는 GUI 프로그램까지 만들었습니다.</p>
+          <div class="tags"><span>Ollama</span><span>Qwen3-VL</span><span>Python GUI</span><span>엑셀 저장</span></div>
+        </article>
+      </div>
+      <p class="dev-note reveal">결론은, <strong>좋은 컴퓨터를 쓰면 더 빠르고 품질 있는 결과를 얻을 수 있겠지만, 지금 장비와 모델로는 검산 규칙으로 걸러 사람이 확인하는 구조가 현실적</strong>이라는 것입니다. 과세물품가액과 부가세, 총합계가 맞는지를 자동으로 대조해 어긋난 건만 확인하도록 만들었습니다. 이게 AI 자동화인지 바이브 코딩인지는 애매하지만, 도구의 한계를 직접 확인한 흥미로운 경험이었습니다.</p>
+    </div>
+  </section>
+
   <!-- 직무별 경험 -->
   <section id="roles">
     <div class="wrap">
       <div class="sec-head reveal">
-        <p class="no">04 — 직무별 경험</p>
+        <p class="no">05 — 직무별 경험</p>
         <h2>직무별로 골라 보기</h2>
         <p>같은 경력이라도 직무에 따라 쓸 수 있는 경험이 다릅니다. 관심 직무를 눌러 보세요.</p>
       </div>
@@ -458,7 +488,7 @@
   <section id="samples">
     <div class="wrap">
       <div class="sec-head reveal">
-        <p class="no">05 — 샘플 양식</p>
+        <p class="no">06 — 샘플 양식</p>
         <h2>이런 양식으로 관리합니다</h2>
         <p>관리 방식을 보여주기 위해 만든 양식 세 가지입니다.</p>
       </div>
@@ -528,7 +558,7 @@
   <section id="quals">
     <div class="wrap">
       <div class="sec-head reveal">
-        <p class="no">06 — 자격 · 영어</p>
+        <p class="no">07 — 자격 · 영어</p>
         <h2>자격과 영어</h2>
       </div>
       <div class="qual reveal">
@@ -561,7 +591,7 @@
   <section id="daily" class="daily">
     <div class="wrap">
       <div class="sec-head reveal">
-        <p class="no">07 — 일상</p>
+        <p class="no">08 — 일상</p>
         <h2>일 밖에서는</h2>
       </div>
       <p class="reveal">러닝과 등산, 프리웨이트 운동으로 몸을 움직이는 시간을 꾸준히 챙기고, 집에서는 요리와 핸드드립 커피를 즐깁니다. 요즘은 <strong>AI를 업무와 일상에 어떻게 활용할 수 있을지</strong> 이것저것 시험해 보는 데 관심이 많습니다. 기록하고 확인하는 습관은 일에서도, 일상에서도 비슷합니다.</p>
