@@ -331,6 +331,11 @@
 .slide-dots button{width:9px;height:9px;padding:0;border-radius:50%;border:none;background:#b6c2cf;cursor:pointer}
 .slide-dots button.on{background:#2dd4bf}
 .slide-cap{text-align:center;font-size:13px;opacity:.75;margin-top:8px}
+.step figure img{cursor:zoom-in}
+.lightbox{position:fixed;inset:0;background:rgba(8,14,22,.92);display:none;align-items:center;justify-content:center;z-index:200;padding:24px;cursor:zoom-out}
+.lightbox.on{display:flex}
+.lightbox img{max-width:100%;max-height:100%;border-radius:10px;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.lightbox .lb-close{position:absolute;top:16px;right:20px;width:42px;height:42px;border-radius:50%;border:1px solid rgba(255,255,255,.4);background:transparent;color:#fff;font-size:22px;cursor:pointer}
 </style>
 
 <style>
@@ -724,6 +729,18 @@
   function show(i){cur=(i+slides.length)%slides.length;slides.forEach(function(el,j){el.classList.toggle('on',j===cur)});Array.prototype.forEach.call(dots.children,function(el,j){el.classList.toggle('on',j===cur)});}
   document.getElementById('slide-prev').onclick=function(){show(cur-1)};
   document.getElementById('slide-next').onclick=function(){show(cur+1)};
+})();
+</script>
+<div class="lightbox" id="lightbox" role="dialog" aria-label="사진 확대 보기"><button type="button" class="lb-close" aria-label="닫기">×</button><img id="lightbox-img" alt="" /></div>
+<script>
+(function(){
+  var lb=document.getElementById('lightbox'), img=document.getElementById('lightbox-img');
+  document.querySelectorAll('.step figure img').forEach(function(el){
+    el.addEventListener('click',function(){img.src=el.src;img.alt=el.alt;lb.classList.add('on');document.body.style.overflow='hidden';});
+  });
+  function close(){lb.classList.remove('on');document.body.style.overflow='';}
+  lb.addEventListener('click',close);
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});
 })();
 </script>
 </body>
