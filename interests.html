@@ -1,0 +1,380 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<meta name="description" content="UFC, 내 주식, 물류, AI 소식을 모아 보는 개인 관심사 대시보드입니다." />
+
+<title>방지원 — 내 관심사 대시보드</title>
+<meta property="og:type" content="website">
+<meta property="og:title" content="Jiwon Bang">
+<meta property="og:description" content="Personal website">
+<meta property="og:image" content="https://powerremit.github.io/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="apple-touch-icon" href="./apple-touch-icon.png">
+<link rel="manifest" href="./site.webmanifest">
+<meta name="theme-color" content="#14202e">
+<link rel="icon" type="image/png" href="data:image/png;base64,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">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+<style>
+  /* 디자인 토큰·헤더·타이포는 메인 페이지(index.html)와 동일하게 유지합니다. */
+  :root{
+    --bg:#fbfcfd; --surface:#ffffff; --surface-2:#eef3f4;
+    --ink:#14202e; --ink-2:#43536a; --ink-3:#71809a; --muted:#71809a;
+    --line:#dde5ea; --accent:#0e7569; --accent-ink:#0a5a51; --accent-soft:#e2f1ee;
+    --amber:#b45309; --amber-soft:#fdf0dd;
+    --nav-bg:rgba(251,252,253,.88);
+    --shadow:0 18px 44px rgba(20,32,46,.10);
+    --radius:18px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0d141c; --surface:#141e29; --surface-2:#1a2735;
+      --ink:#edf2f7; --ink-2:#b8c4d4; --ink-3:#8b9bb0; --muted:#8b9bb0;
+      --line:#27374a; --accent:#2dd4bf; --accent-ink:#5eead4; --accent-soft:#12312d;
+      --amber:#fbbf24; --amber-soft:#33270e;
+      --nav-bg:rgba(13,20,28,.88);
+      --shadow:0 18px 44px rgba(0,0,0,.35);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} *{transition:none!important;animation:none!important} }
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Segoe UI","Malgun Gothic",sans-serif;
+    font-size:17px; line-height:1.75; letter-spacing:-.01em;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit}
+  button{font:inherit;cursor:pointer}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+
+  /* nav — 메인 페이지(index.html) 헤더와 구성·스타일 동일 (로고 없음) */
+  .nav{position:sticky;top:0;z-index:50;background:var(--nav-bg);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .nav-in{max-width:1080px;margin:0 auto;padding:0 24px;display:flex;flex-wrap:wrap;row-gap:0;align-items:center;gap:8px;min-height:56px}
+  .nav a.link{padding:8px 10px;min-height:40px;display:inline-flex;align-items:center;flex:none;text-decoration:none;font-size:15px;font-weight:600;color:var(--ink-2);border-radius:8px;white-space:nowrap}
+  .nav a.link:hover{color:var(--ink)}
+  .nav a.link.active{color:var(--accent-ink);background:var(--accent-soft)}
+  .nav .spacer{flex:1;order:1}
+  .nav a.mail{order:2;padding:8px 14px;min-height:40px;display:inline-flex;align-items:center;flex:none;border:1.5px solid var(--ink);border-radius:999px;text-decoration:none;font-size:14.5px;font-weight:700;white-space:nowrap}
+  .nav a.mail:hover{background:var(--ink);color:var(--bg)}
+
+  /* 오버플로 메뉴: 너비에 들어가는 항목은 헤더에 그대로 표시하고,
+     넘치는 항목(.in-overflow, JS가 너비를 재서 지정)만 햄버거
+     (가로 작대기 3줄) 버튼을 눌렀을 때 아래 목록으로 펼쳐집니다.
+     전부 들어가면 햄버거 버튼 자체가 숨겨집니다. */
+  .nav-toggle{
+    display:none;order:3;width:44px;height:44px;flex:none;
+    flex-direction:column;align-items:center;justify-content:center;gap:5px;
+    background:var(--surface);border:1px solid var(--line);border-radius:10px;color:var(--ink);
+  }
+  .nav.has-overflow .nav-toggle{display:inline-flex}
+  .nav-toggle span{display:block;width:20px;height:2px;border-radius:2px;background:currentColor;transition:transform .2s ease,opacity .2s ease}
+  .nav.open .nav-toggle span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+  .nav.open .nav-toggle span:nth-child(2){opacity:0}
+  .nav.open .nav-toggle span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+  .nav-toggle:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  .nav a.link.in-overflow,.nav a.mail.in-overflow{display:none}
+  .nav.open a.link.in-overflow{
+    order:4;flex:0 0 100%;display:flex;align-items:center;min-height:48px;
+    padding:10px;font-size:15.5px;border-top:1px solid var(--line);border-radius:0;
+  }
+  /* 드롭다운 메뉴: 내 관심사 대시보드 */
+  .nav .nav-dd{position:relative;flex:none}
+  .nav .nav-dd-btn{padding:8px 10px;min-height:40px;display:inline-flex;align-items:center;gap:6px;border:0;background:none;font-size:15px;font-weight:600;color:var(--ink-2);border-radius:8px;white-space:nowrap;letter-spacing:inherit}
+  .nav .nav-dd-btn:hover{color:var(--ink)}
+  .nav .nav-dd-btn.active{color:var(--accent-ink);background:var(--accent-soft)}
+  .nav .nav-dd-btn:focus-visible,.nav .nav-dd-menu a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  .nav .nav-dd-btn svg{width:12px;height:12px;transition:transform .2s ease}
+  .nav .nav-dd.dd-open .nav-dd-btn svg{transform:rotate(180deg)}
+  .nav .nav-dd-menu{display:none;position:absolute;top:calc(100% + 6px);left:0;min-width:100%;padding:6px;background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow)}
+  .nav .nav-dd.dd-open .nav-dd-menu{display:block}
+  .nav .nav-dd-menu a{display:flex;align-items:center;min-height:44px;padding:8px 12px;border-radius:8px;font-size:15px;font-weight:600;color:var(--ink-2);text-decoration:none;white-space:nowrap}
+  .nav .nav-dd-menu a:hover{color:var(--ink);background:var(--surface-2)}
+  .nav .nav-dd-menu a.active{color:var(--accent-ink);background:var(--accent-soft)}
+  .nav .nav-dd.in-overflow{display:none}
+  .nav.open .nav-dd.in-overflow{order:4;flex:0 0 100%;display:block;border-top:1px solid var(--line)}
+  .nav.open .nav-dd.in-overflow .nav-dd-btn{width:100%;min-height:48px;padding:10px;font-size:15.5px;justify-content:space-between;border-radius:0}
+  .nav.open .nav-dd.in-overflow .nav-dd-menu{position:static;padding:0 0 8px 12px;border:0;box-shadow:none;background:none}
+  .nav.open a.mail.in-overflow{
+    order:5;display:inline-flex;justify-content:center;
+    margin:12px 0 10px 10px;padding:10px 18px;font-size:15px;
+  }
+  @media (max-width:720px){
+    .nav-in{padding:6px 12px;gap:2px;min-height:56px}
+    .nav a.link{padding:8px 7px;font-size:14px}
+    .nav a.link.home{font-size:15px;padding:8px 10px}
+  }
+
+  /* hero — 메인 페이지 히어로와 동일 (사진 없이 제목만) */
+  .hero{padding:72px 0 64px}
+  .hero .role{font-size:15px;font-weight:800;letter-spacing:.14em;color:var(--accent-ink);margin:0 0 14px}
+  .hero h1{font-size:clamp(44px,7vw,72px);line-height:1.08;margin:0 0 8px;font-weight:800;letter-spacing:-.03em}
+  .hero .sub{font-size:clamp(19px,2.6vw,24px);font-weight:700;color:var(--ink-2);margin:0 0 26px}
+  .hero .intro{font-size:18.5px;color:var(--ink-2);max-width:34em;margin:0;word-break:keep-all}
+  @media (max-width:820px){ .hero{padding:44px 0 48px} }
+
+
+  /* 관심사 대시보드 */
+  :root{--sub:var(--ink-2);--logi:#ffc53d;--ai:#2450d8;--ufc:#d2131f;--stock:#0b5d63;--card:var(--surface)}
+  #int{font-size:16px;line-height:1.55;word-break:keep-all;overflow-wrap:anywhere;padding-bottom:48px}
+  #int h2,#int h3,#int h4,#int p{margin:0}#int *{min-width:0}#int button,#int input{color:inherit}
+  #int .bar{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 22px}
+  #int .bar button{min-height:44px;padding:0 16px;border:1.5px solid var(--line);border-radius:22px;background:none;font-weight:600}
+  #int .bar button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+  #int .bar input{flex:1 1 180px;min-height:44px;border:1.5px solid var(--line);border-radius:22px;background:none;padding:0 16px;font:inherit;font-size:16px}
+  #int :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  #int #ev[hidden]{display:none}
+
+#int .bar{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+#int .bar button{min-height:44px;padding:0 16px;border:1.5px solid var(--line);border-radius:22px;background:none;font-weight:600;cursor:pointer}
+#int .bar button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+#int .bar input{flex:1 1 180px;min-height:44px;border:1.5px solid var(--line);border-radius:22px;background:none;padding:0 16px;font-size:16px}
+
+
+#int #ev{background:var(--ufc);color:#fff}
+#int #ev .w{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;padding-block:22px}
+#int #ev b{display:block;font-size:clamp(30px,5vw,52px);line-height:1.05;font-weight:800;letter-spacing:-.03em}
+#int #ev strong{display:block;margin-top:6px}#int #ev span{font-size:14px}
+@media(max-width:560px){#int #ev .w{grid-template-columns:minmax(0,1fr);gap:14px}#int #ev .w>div{display:grid;grid-template-columns:104px minmax(0,1fr);column-gap:12px}#int #ev b{grid-row:span 3}#int #ev strong{margin:0}}
+
+
+#int #cols{padding-block:28px 48px;display:grid;gap:32px}
+#int .g{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:0 28px}
+#int .stock h2{background:var(--stock);color:#fff}
+#int .sk{padding:18px 0 4px}#int .sk h4{margin:0;font-size:21px;font-weight:800;line-height:1.3}#int .sk h4 small{font-size:13px;font-weight:500;color:var(--sub);margin-left:6px}
+#int .sk>p{font-size:14px;color:var(--sub)}
+#int .v{display:inline-block;padding:2px 9px;margin-right:6px;font-size:14px;font-weight:700;color:#fff;background:#666}
+#int .v.up{background:#c8101c}#int .v.dn{background:#1f4fc4}#int .v.mx{background:#ffc53d;color:#141414}
+#int article .tag{font-size:13px;color:var(--sub)}#int article .why{color:var(--ink)}
+#int .hint{font-size:14px;color:var(--sub);padding-top:12px}
+#int .stock .g{grid-template-columns:minmax(0,1fr);grid-auto-rows:1fr;gap:16px;margin-top:14px}
+@media(min-width:600px){#int .stock .g{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+#int .stock .sk{display:flex;flex-direction:column;padding:0;border:2px solid light-dark(#8fb3b6,#3f7378)}
+#int .sk h4{padding:12px 14px;background:light-dark(#e3eff0,#163236);border-bottom:2px solid light-dark(#8fb3b6,#3f7378)}
+#int .sk>p{padding:10px 14px 0}#int .sk>.none{padding:16px 14px}
+#int .sk article{flex:1 1 0;align-content:start;padding:14px}#int .sk article+article{border-top:1px solid light-dark(#8fb3b6,#3f7378)}#int .stock .sk article{border-bottom:0}
+#int h2{font-size:26px;font-weight:800;line-height:1.1;padding:14px 16px}
+#int .logi h2{background:var(--logi);color:#141414}#int .ai h2{background:var(--ai);color:#fff}#int .ufc h2{background:var(--ufc);color:#fff}
+#int article{display:grid;grid-template-columns:minmax(0,1fr) 44px;gap:4px 8px;padding:16px 0;border-bottom:1px solid var(--line)}
+#int h3{font-size:18px;line-height:1.35;font-weight:700}#int h3 a{text-decoration:none}#int h3 a:hover{text-decoration:underline}
+#int article.read h3{color:var(--sub);font-weight:500}
+#int article p{grid-column:1/-1;font-size:15px;color:var(--sub)}#int article small{grid-column:1/-1;font-size:13px;color:var(--sub)}
+#int .st{width:44px;height:44px;margin-top:-8px;border:0;background:none;cursor:pointer}
+#int .st path{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round}#int .st[aria-pressed=true] path{fill:var(--logi);stroke:var(--logi)}
+#int .none{padding:18px 0;color:var(--sub)}
+
+#int .ufc{--c:var(--ufc);--p:light-dark(#ffe3e1,#3a1719)}#int .stock{--c:var(--stock);--p:light-dark(#d5eeec,#12302f)}#int .logi{--c:var(--logi);--p:light-dark(#fff0c9,#382c10)}#int .ai{--c:var(--ai);--p:light-dark(#dfe7ff,#182349)}
+#int #ev{background:none}#int #ev .w{gap:14px;padding-block:6px 0}
+#int #ev .w>div{background:var(--ufc);border-radius:24px;padding:20px 22px;position:relative;overflow:hidden}
+#int #ev .w>div::after{content:"";position:absolute;right:-34px;top:-34px;width:120px;height:120px;clip-path:polygon(30% 0,70% 0,100% 30%,100% 70%,70% 100%,30% 100%,0 70%,0 30%);background:#ffffff1f}
+#int #ev .w>div:nth-child(2){background:#a80f1c}#int #ev .w>div:nth-child(3){background:#7d0d18}
+#int #cols{gap:22px;padding-block:22px 28px}
+#int #cols section{background:var(--p);border-radius:30px;padding:20px}
+#int #cols h2{display:inline-block;border-radius:999px;padding:9px 20px;font-size:22px}
+#int .hint{padding-top:10px}#int #cols .hint,#int #cols section>.none{color:var(--ink)}
+#int .g,#int .stock .g{gap:14px;margin-top:14px}
+#int .g>article{background:var(--card);border:0;border-radius:20px;padding:18px;align-content:start}
+#int .stock .sk{background:var(--card);border:0;border-radius:24px;overflow:hidden;padding:0}
+#int .sk h4{background:none;border:0;padding:18px 18px 4px}#int .sk>p{padding:2px 18px 6px}
+#int .stock .sk article{margin:8px;padding:12px 10px 12px 14px;border:0;border-radius:18px;background:light-dark(#f1f7f7,#262b2c)}
+#int .stock .sk article+article{margin-top:0}
+#int .g>article,#int .sk{box-shadow:0 2px 10px #00000012;transition:transform .18s,box-shadow .18s}
+@media(hover:hover){#int .g>article:hover,#int .sk:hover{transform:translateY(-3px);box-shadow:0 10px 24px #0000001f}}
+#int .v{border-radius:999px;padding:3px 13px;margin:0;font-size:15px}#int .vr{display:flex;align-items:center;gap:8px;margin-bottom:8px}#int .em{font-size:30px;line-height:1}
+@media(max-width:560px){#int #cols section{padding:14px;border-radius:26px}#int #ev .w{gap:10px}#int #ev .w>div{padding:16px 18px}#int #ev .w>div::after{display:none}}
+
+</style>
+</head>
+<body>
+<nav class="nav" aria-label="페이지 목차">
+  <div class="nav-in" id="nav-menu">
+    <a class="link home" href="./index.html" aria-label="홈 — 메인 페이지 맨 위로">홈</a>
+    <a class="link" href="./index.html#how">일하는 방식</a>
+    <a class="link" href="./index.html#cases">대표 사례</a>
+    <a class="link" href="./index.html#dev">개발 경험</a>
+    <a class="link" href="./index.html#roles">직무별 경험</a>
+    <a class="link" href="./index.html#samples">샘플 양식</a>
+    <a class="link" href="./resume.html">경력 상세</a>
+    <a class="link" href="./ai-log.html">AI 활용 기록</a>
+    <div class="nav-dd">
+      <button type="button" class="nav-dd-btn active" aria-expanded="false" aria-controls="nav-dd-menu">내 관심사 대시보드<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4l4 4 4-4"/></svg></button>
+      <div class="nav-dd-menu" id="nav-dd-menu">
+        <a href="./interests.html" class="active" aria-current="page">관심사</a>
+        <a href="./dashboard.html">러닝 기록</a>
+      </div>
+    </div>
+    <div class="spacer"></div>
+    <a class="mail" href="mailto:powerremit@naver.com">이메일 보내기</a>
+    <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="nav-menu" aria-label="메뉴 열기">
+      <span aria-hidden="true"></span>
+      <span aria-hidden="true"></span>
+      <span aria-hidden="true"></span>
+    </button>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="role">내 관심사 대시보드</p>
+    <h1>관심사</h1>
+    <p class="sub">UFC, 주식, 물류, AI 소식을 한곳에 모아 봅니다.</p>
+  </div>
+</header>
+
+<main id="int" class="wrap">
+<p id="upd"></p>
+<div class="bar" id="bar"><button data-f="all" aria-pressed="true">전체</button><button data-f="ufc" aria-pressed="false">UFC</button><button data-f="stock" aria-pressed="false">내 주식</button><button data-f="logi" aria-pressed="false">물류</button><button data-f="ai" aria-pressed="false">AI</button><button data-f="star" aria-pressed="false">저장한 글</button><input id="q" type="search" placeholder="제목·내용 검색" aria-label="뉴스 검색"></div>
+<section id="ev" aria-label="다가오는 UFC 대회"><div class="w" id="evs"></div></section>
+<div id="cols"></div>
+</main>
+<script>const NEWS={"updated":"2026-12-30","topics":[{"id":"ufc","name":"UFC","items":[{"date":"2026-12-29","title":"맥그리거 \"2027년에 돌아온다\", 무릎 검사 앞둬","gist":"7월에 무릎을 다쳐 8월에 수술했다. 내년 7월 복귀를 원하지만 상대와 날짜는 미정이다.","source":"MMA News (영문)","url":"https://www.mmanews.com/article/conor-mcgregor-throws-kicks-knee-scan-2027-ufc-return"},{"date":"2026-12-29","title":"존 존스, 복귀 가능성은 낮지만 고민은 한다","gist":"간이 헤비급 챔피언인 것을 보며 다시 싸울 생각이 들었다고 말했다.","source":"MMA News (영문)","url":"https://www.mmanews.com/article/mma-news-today-december-29-2026"},{"date":"2026-12-28","title":"피지예프 vs 리보비치, 2월 27일 메인이벤트 확정","gist":"라스베이거스 대회의 라이트급 경기다. 리보비치는 첫 UFC 메인이벤트에 나선다.","source":"MMA News (영문)","url":"https://www.mmanews.com/article/rafael-fiziev-esteban-ribovics-ufc-vegas-126-main-event"},{"date":"2026-12-27","title":"코스타, 스털링의 도전 수락","gist":"코스타는 3월 경기를 원한다. UFC는 아직 대진을 발표하지 않았다.","source":"MMA News (영문)","url":"https://www.mmanews.com/article/mma-news-today-december-27-2026"},{"date":"2026-12-21","title":"2027년 확정 대회 정리, UFC 336은 타이틀전 2개","gist":"플라이급 반 vs 카페, 웰터급 잠정 타이틀 프라치스 vs 모랄레스가 토론토에서 열린다.","source":"Yahoo Sports (영문)","url":"https://sports.yahoo.com/mma/articles/ufc-schedule-2027-confirmed-events-150517938.html"},{"date":"2026-12-16","title":"3월 28일 나고야 대회, 최두호·박준용 출전 의지","gist":"9년 6개월 만의 일본 대회다. 현지 중계사의 자국 선수 우선 기조가 변수로 꼽힌다.","source":"네이트 스포츠","url":"https://sports.news.nate.com/view/20261216n31129"}]},{"id":"stock","name":"내 주식","stocks":["에프에스티","고영","알파벳 Class C","툴젠","넥스틴","엔비디아","지투지바이오","TSLL(테슬라)"],"notes":{},"items":[{"stock":"에프에스티","date":"2026-12-28","verdict":"중립","kind":"공시","title":"29일 주식배당 배당락, 기준가 29,250원","gist":"한국거래소가 보통주에 대해 공시했다.","why":"배당받을 주주를 가르는 절차다. 실적과는 관계없다.","source":"파이낸스투데이","url":"https://www.fntoday.co.kr/news/articleView.html?idxno=412287"},{"stock":"에프에스티","date":"2026-12-07","verdict":"호재","kind":"전망","title":"유안타증권, 2027년 사상 최대 실적 전망","gist":"내년 영업이익을 501억원으로 예상하고 목표가 48,000원을 유지했다.","why":"이익이 크게 늘 것이라는 예상이다. 아직 나온 실적은 아니다.","source":"경제타임스","url":"https://www.ket.kr/news/article.html?no=42584"},{"stock":"고영","date":"2026-12-16","verdict":"엇갈림","kind":"사실","title":"분기 매출 1,000억원, 올해 최대 매출 눈앞","gist":"AI 서버 투자로 검사장비 수요가 늘었다. 의료로봇은 아직 성과를 보여야 하는 단계다.","why":"본업은 성장했지만 3분기 순손실이 났다. 환율 영향으로 설명된다.","source":"더벨","url":"https://www.thebell.co.kr/front/newsview.asp?key=202612161434287800107235"},{"stock":"고영","date":"2026-12-03","verdict":"호재","kind":"보도","title":"스타링크 공급망에서 추가 수주 보도","gist":"올해 4분기부터 2027년까지 차례로 공급할 예정으로 전해졌다.","why":"내년까지 이어질 매출이 늘어난다.","source":"와이드경제","url":"https://www.widedaily.com/news/articleView.html?idxno=305466"},{"stock":"알파벳 Class C","date":"2026-12-29","verdict":"악재","kind":"공시","title":"제미나이 AI 모델 2종 코드 도난","gist":"24~25일 침입자가 코드를 복사해 갔다. GOOG 주가는 1.4%가량 내렸다.","why":"핵심 기술이 새어 나갔다. 고객 정보에 접근한 흔적은 없다고 밝혔다.","source":"Stock Titan (영문)","url":"https://www.stocktitan.net/articles/stock-market-today-live-december-29-2026"},{"stock":"알파벳 Class C","date":"2026-12-28","verdict":"호재","kind":"사실","title":"3분기 매출 25%, 클라우드 103% 성장","gist":"제미나이 4로 경쟁사와의 AI 격차를 좁혔다는 평가다. 주가는 5월 고점보다 약 28% 낮다.","why":"핵심 사업의 성장이 숫자로 확인됐다.","source":"TradingKey (영문)","url":"https://tradingkey.com/analysis/stocks/us-stocks/262363845-alphabet-closes-ai-gap-openai-anthropic-googl-goog-tradingkey"},{"stock":"툴젠","date":"2026-12-02","verdict":"중립","kind":"사실","title":"뚜렷한 발표 없이 이틀 연속 급등","gist":"시장은 미국 원천특허 심사와 버텍스 등을 상대로 낸 침해소송의 결과를 보고 있다.","why":"주가만 올랐고, 특허 결과는 아직 나오지 않았다.","source":"네이트 뉴스","url":"https://news.nate.com/view/20261202n04061"},{"stock":"툴젠","date":"2026-11-16","verdict":"호재","kind":"사실","title":"면역거부 줄인 줄기세포 기술, 국내 특허 결정","gist":"유전자교정으로 만든 동종 줄기세포 기술의 권리를 인정받았다.","why":"기술 권리가 늘었다. 바로 매출이 생기는 것은 아니다.","source":"한국경제","url":"https://www.hankyung.com/article/202611168758i"},{"stock":"넥스틴","date":"2026-12-29","verdict":"중립","kind":"공시","title":"30일 무상증자 권리락, 기준가 22,900원","gist":"1주당 0.1주를 새로 주는 무상증자에 따른 조정이다.","why":"주식 수가 느는 만큼 주가 기준도 조정된다. 기업 가치는 그대로다.","source":"파이낸스투데이","url":"https://www.fntoday.co.kr/news/articleView.html?idxno=412817"},{"stock":"넥스틴","date":"2026-10-06","verdict":"호재","kind":"공시","title":"SK하이닉스에 254억원 규모 검사장비 공급","gist":"지난해 매출의 38%에 해당하며 계약은 내년 11월 25일까지다.","why":"확정된 대형 수주다. 다만 상반기 수주는 1년 전보다 줄었다.","source":"디일렉","url":"https://www.thelec.kr/news/articleView.html?idxno=63317"},{"stock":"엔비디아","date":"2026-12-29","verdict":"악재","kind":"사실","title":"큰 고객들이 경쟁자로, 젠슨 황 정치 부담도 계속","gist":"11월에 사임했다가 11일 만에 복귀한 뒤에도 워싱턴의 압박을 받고 있다.","why":"고객사의 자체 칩 개발과 경영진 불확실성이 겹쳤다.","source":"로이터·Yahoo (영문)","url":"https://finance.yahoo.com/technology/ai/articles/nvidias-grip-ai-market-loosens-170325560.html"},{"stock":"엔비디아","date":"2026-12-29","verdict":"악재","kind":"사실","title":"중국 AI 칩 수출 규제, 1월 1일 시행 예정","gist":"첨단 칩의 중국 판매를 더 조이는 법이다.","why":"중국 판매길이 좁아진다. 회사 전망에는 중국 데이터센터 매출이 이미 빠져 있다.","source":"Invezz (영문)","url":"https://invezz.com/news/2026/12/29/nvidia-stock-faces-a-new-years-day-test-after-trumps-latest-china-decision/"},{"stock":"지투지바이오","date":"2026-12-29","verdict":"엇갈림","kind":"사실","title":"인수 불발 뒤 원료 확보 대안 찾는 중","gist":"회사는 모든 가능성을 열어 뒀다고 했다. 현금성 자산 등은 2,100억원이 넘는다.","why":"자금은 넉넉하지만 원료를 직접 만들 구체적인 방법은 정해지지 않았다.","source":"이데일리","url":"https://edaily.co.kr/News/Read?mediaCodeNo=257&newsId=02597766645683440"},{"stock":"지투지바이오","date":"2026-12-17","verdict":"호재","kind":"사실","title":"월 1회 치매 치료제, 유럽 라이선스 계약","gist":"오스트리아 지엘파마와 최대 9,200만유로 규모로 맺었다.","why":"해외 판로가 생겼다. 최대 금액은 허가와 판매 성과에 따라 달라질 수 있다.","source":"뉴스핌","url":"https://www.newspim.com/news/view/20261217000928"},{"stock":"TSLL(테슬라)","date":"2026-12-29","verdict":"악재","kind":"사실","title":"미 당국, 테슬라 문손잡이 조사 370만 대로 확대","gist":"작동하지 않는 문손잡이 신고 34건이 접수됐다.","why":"리콜이나 추가 비용으로 이어질 수 있다. 아직 결론은 나오지 않았다.","source":"Invezz (영문)","url":"https://invezz.com/ca/news/2026/12/29/tesla-stock-steadies-even-as-nhtsa-expands-probe/"},{"stock":"TSLL(테슬라)","date":"2026-12-28","verdict":"엇갈림","kind":"전망","title":"4분기 인도량 47만 9,600대 예상","gist":"연간 최고 기록과 같아지려면 48만 3,900대가 필요하다. 결과는 1월 초에 나온다.","why":"3년 만에 연간 성장이 유력하지만 최고 기록에는 조금 모자란 예상이다.","source":"Electrek (영문)","url":"https://electrek.co/2026/12/28/tesla-q4-2026-deliveries-483900-record/"}]},{"id":"logi","name":"물류","items":[{"date":"2026-12-30","title":"신정 연휴 택배, 회사마다 배송 일정 달라","gist":"우체국은 31일에 접수하면 1월 4일 이후에야 배달이 시작된다.","source":"국제뉴스","url":"https://www.gukjenews.com/news/articleView.html?idxno=3796228"},{"date":"2026-12-29","title":"올해 택배 물량 역대 최대 전망, 내년 70억 개 도전","gist":"11월까지 62억 5,655만 개로 1년 전보다 약 7% 늘었다. 7월에는 처음으로 월 6억 개를 넘었다.","source":"전자신문","url":"https://www.etnews.com/20261229000180"},{"date":"2026-12-29","title":"GLT코리아, AI 배차 최적화 솔루션 공개","gist":"배차 계획을 AI로 짜는 서비스 GTO를 내놓았다.","source":"물류신문","url":"https://www.klnews.co.kr/news/articleView.html?idxno=324322"},{"date":"2026-12-29","title":"진해신항 컨테이너부두 운영사 공모 시작","gist":"9개 선석이 대상이며 내년 2월 26일까지 약 두 달간 진행한다.","source":"물류신문","url":"https://www.klnews.co.kr/news/articleView.html?idxno=324324"},{"date":"2026-12-29","title":"자율주행 실증도시, 내년 최대 6곳","gist":"국토교통부가 새로 지정할 계획이다.","source":"물류신문","url":"https://www.klnews.co.kr/news/articleView.html?idxno=324320"},{"date":"2026-12-26","title":"택배 3사 결산, 물량은 늘고 수익성은 줄어","gist":"주 7일·새벽배송 비용과 단가 경쟁이 부담이다. 택배노조는 올해 본사와 첫 단체교섭을 했다.","source":"뉴스포스트","url":"https://www.newspost.kr/news/articleView.html?idxno=228824"}]},{"id":"ai","name":"AI","items":[{"date":"2026-12-30","title":"카카오, AI 에이전트 '하츠' 소규모 시험 공개","gist":"카카오톡 일부 테스트 이용자에게 먼저 열었다.","source":"ai.info (영문)","url":"https://ai.info/daily/2026-12-30"},{"date":"2026-12-29","title":"나델라 \"AI가 삶을 정말 개선할지 의문\"","gist":"마이크로소프트 CEO가 AI의 실질적인 성과를 다시 강조했다.","source":"AI타임스","url":"https://www.aitimes.com/news/articleView.html?idxno=218985"},{"date":"2026-12-29","title":"소니, 플레이스테이션 이용자 정보로 AI 학습","gist":"개정 약관에 명시했으며 따로 거부하는 설정은 없다.","source":"AI타임스","url":"https://www.aitimes.com/news/articleView.html?idxno=218987"},{"date":"2026-12-29","title":"챗GPT에서 스포티파이 노래 전체 재생 추진","gist":"대화창 안에 재생 기능을 넣는 것으로 전해졌다.","source":"AI타임스","url":"https://www.aitimes.com/news/articleView.html?idxno=218981"},{"date":"2026-12-29","title":"미국·유럽 시민 과반 \"AI 개발 늦춰야\"","gist":"6개국 조사에서 AI 기업을 믿지 않는다는 응답이 많았다.","source":"AI타임스","url":"https://www.aitimes.com/news/articleView.html?idxno=218986"},{"date":"2026-12-29","title":"미 법원, 오픈AI에 애플 소송 문서 제출 명령","gist":"애플 영업비밀 소송과 관련된 문서로, 기한은 1월 4일이다.","source":"AI타임스","url":"https://www.aitimes.com/news/articleView.html?idxno=218983"}]}],"events":[{"start":"2027-01-17T10:00:00+09:00","name":"UFC 파이트 나이트","fight":"로드리게스 vs 가르시아","place":"댈러스"},{"start":"2027-01-24T10:00:00+09:00","name":"UFC 파이트 나이트","fight":"브래디 vs 본핌","place":"라스베이거스"},{"start":"2027-01-31T10:00:00+09:00","name":"UFC 336","fight":"반 vs 카페, 플라이급 타이틀전","place":"토론토"}]};
+{
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const load=k=>{try{return new Set(JSON.parse(localStorage.getItem(k))||[])}catch{return new Set}};
+const save=(k,s)=>{try{localStorage.setItem(k,JSON.stringify([...s]))}catch{}};
+// 저장한 글은 뉴스가 교체돼도 남도록 기사 전체를 보관
+let stars={};try{stars=JSON.parse(localStorage.getItem('stars'))||{}}catch{}
+const read=load('read');let D,f='all';
+const md=s=>{const[,m,d]=s.split('-');return +m+'월 '+ +d+'일'};
+const link=u=>/^https:\/\//.test(u)?u:'#';
+function events(){
+ const now=Date.now(),day=t=>Math.floor((t+324e5)/864e5);
+ const L=D.events.filter(e=>Date.parse(e.start)+3*36e5>now).slice(0,3);
+ $('ev').hidden=!L.length;
+ $('evs').innerHTML=L.map(e=>{const t=Date.parse(e.start),n=day(t)-day(now),w=new Intl.DateTimeFormat('ko-KR',{timeZone:'Asia/Seoul',month:'long',day:'numeric',weekday:'short',hour:'numeric'}).format(t);
+ return `<div><b>${n>0?'D-'+n:'오늘'}</b><strong>${esc(e.name)} · ${esc(e.place)}</strong><span>${esc(e.fight)}<br>${w} 메인카드 (한국시간)</span></div>`}).join('');
+}
+const V={'호재':'up','악재':'dn','엇갈림':'mx','중립':''},EM={'호재':'🚀','악재':'🚨','엇갈림':'🤔','중립':'😐'};
+const list=()=>D.topics.find(t=>t.id==='stock').stocks.map(name=>({name,watch:false}));
+const card=(i,t)=>`<article class="${read.has(i.url)?'read':''}"><h3>${i.verdict?`<span class="vr"><span class="em" aria-hidden="true">${EM[i.verdict]||''}</span><span class="v ${V[i.verdict]||''}">${esc(i.verdict)}</span></span>`:''}<a href="${esc(link(i.url))}" target="_blank" rel="noopener" data-u="${esc(i.url)}">${esc(i.title)}</a></h3><button class="st" data-s="${esc(i.url)}" data-t="${esc(t)}" aria-pressed="${!!stars[i.url]}" aria-label="저장"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M12 3l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.4l-5.6 3 1.1-6.3L2.9 9.7l6.3-.9z"/></svg></button><p>${esc(i.gist)}</p>${i.why?`<p class="why">이유: ${esc(i.why)}</p>`:''}<small>${esc(i.source)} · ${md(i.date)}${i.kind?' · '+esc(i.kind):''}</small></article>`;
+function draw(){
+ const q=$('q').value.trim().toLowerCase(),hit=i=>!q||(i.title+i.gist+i.source+(i.stock||'')+(i.verdict||'')).toLowerCase().includes(q);
+ $('cols').innerHTML=D.topics.filter(t=>f==='all'||f==='star'||t.id===f).map(t=>{
+  const I=(f==='star'?Object.values(stars).filter(i=>i.topic===t.id):t.items).filter(hit),no=`<p class="none">${f==='star'&&!q?'별을 누르면 여기에 모입니다.':'맞는 글이 없습니다.'}</p>`;
+  let body;
+  if(t.id==='stock'&&f!=='star'){
+   const L=list().filter(s=>!q||s.name.toLowerCase().includes(q)||I.some(i=>i.stock===s.name));
+   body=`<p class="hint">호재·악재는 기사 내용이 회사에 유리한지 분류한 것입니다. 주가 예측이나 매매 의견이 아닙니다.</p><div class="g">${L.map(s=>`<div class="sk"><h4>${esc(s.name)}${s.watch?'<small>관심 종목</small>':''}</h4>${t.notes[s.name]?`<p>${esc(t.notes[s.name])}</p>`:''}${I.filter(i=>i.stock===s.name).map(i=>card(i,t.id)).join('')||'<p class="none">다음 갱신 때 뉴스가 들어옵니다.</p>'}</div>`).join('')}</div>${L.length?'':no}`;
+  }else body=I.length?`<div class="g">${I.map(i=>card(i,t.id)).join('')}</div>`:no;
+  return `<section class="${esc(t.id)}"><h2>${esc(t.name)}</h2>${body}</section>`}).join('');
+}
+$('bar').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(!b||!D)return;f=b.dataset.f;for(const x of document.querySelectorAll('[data-f]'))x.setAttribute('aria-pressed',x===b);draw()});
+$('q').addEventListener('input',()=>D&&draw());
+$('cols').addEventListener('click',e=>{
+ const a=e.target.closest('[data-u]'),s=e.target.closest('[data-s]');
+ if(a){read.add(a.dataset.u);save('read',read);a.closest('article').classList.add('read')}
+ if(s){const u=s.dataset.s;if(stars[u])delete stars[u];else{const i=D.topics.flatMap(t=>t.items).find(i=>i.url===u);if(i)stars[u]={...i,topic:s.dataset.t}}
+  try{localStorage.setItem('stars',JSON.stringify(stars))}catch{}
+  if(f==='star')draw();else s.setAttribute('aria-pressed',!!stars[u])}
+});
+D=NEWS;$('upd').textContent=md(D.updated)+' 기준입니다. 제목을 누르면 원문이 열립니다.';events();draw();
+}
+</script>
+<script>
+(function(){
+  // Overflow menu: 항목 너비를 재서 헤더에 들어가는 만큼만 표시하고,
+  // 넘치는 항목만 햄버거 버튼 아래 목록으로 보냅니다.
+  // 너비가 바뀌면 다시 계산하고, 전부 들어가면 버튼을 숨깁니다.
+  var nav = document.querySelector('.nav');
+  var navIn = document.querySelector('.nav-in');
+  var navToggle = document.querySelector('.nav-toggle');
+  if (nav && navIn && navToggle) {
+    var navItems = Array.prototype.slice.call(
+      navIn.querySelectorAll('a.link, a.mail, .nav-dd')
+    );
+    var setMenu = function(open){
+      nav.classList.toggle('open', open);
+      navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      navToggle.setAttribute('aria-label', open ? '메뉴 닫기' : '메뉴 열기');
+    };
+    var layoutNav = function(){
+      // 전부 제자리로 되돌린 뒤 자연 너비를 잽니다(같은 프레임 안에서
+      // 끝나므로 화면에 깜빡임은 없습니다).
+      navItems.forEach(function(a){ a.classList.remove('in-overflow'); });
+      nav.classList.remove('has-overflow');
+      var style = window.getComputedStyle(navIn);
+      var gap = parseFloat(style.columnGap) || 0;
+      var avail = navIn.clientWidth
+        - (parseFloat(style.paddingLeft) || 0)
+        - (parseFloat(style.paddingRight) || 0);
+      var widths = navItems.map(function(a){ return a.offsetWidth; });
+      var total = widths.reduce(function(sum, w){ return sum + w; }, 0)
+        + gap * (navItems.length - 1);
+      if (total <= avail) {
+        setMenu(false);
+        return;
+      }
+      nav.classList.add('has-overflow');
+      var toggleWidth = navToggle.offsetWidth || 44;
+      var visible = 0;
+      var used = 0;
+      for (var i = 0; i < navItems.length; i++) {
+        // i번째 항목까지 + 항목 사이 간격 + 햄버거 버튼이 들어가는지 확인
+        var candidate = used + widths[i]
+          + gap * visible + gap + toggleWidth;
+        if (candidate > avail) break;
+        used += widths[i];
+        visible++;
+      }
+      if (visible === 0) visible = 1; // 홈은 항상 표시
+      navItems.slice(visible).forEach(function(a){
+        a.classList.add('in-overflow');
+      });
+    };
+    // 드롭다운 메뉴: 누르면 열리고, 바깥을 누르거나 Esc를 누르면 닫힙니다.
+    var dd = nav.querySelector('.nav-dd');
+    var ddBtn = nav.querySelector('.nav-dd-btn');
+    var setDd = function(open){
+      dd.classList.toggle('dd-open', open);
+      ddBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    };
+    ddBtn.addEventListener('click', function(){ setDd(!dd.classList.contains('dd-open')); });
+    document.addEventListener('click', function(e){ if (!dd.contains(e.target)) setDd(false); });
+    dd.addEventListener('focusout', function(e){ if (e.relatedTarget && !dd.contains(e.relatedTarget)) setDd(false); });
+    dd.addEventListener('keydown', function(e){
+      if (e.key === 'Escape' && dd.classList.contains('dd-open')) {
+        e.stopPropagation(); setDd(false); ddBtn.focus();
+      }
+    });
+    navToggle.addEventListener('click', function(){
+      setMenu(!nav.classList.contains('open'));
+    });
+    nav.querySelectorAll('a').forEach(function(a){
+      a.addEventListener('click', function(){
+        setMenu(false);
+        // 홈을 비롯한 메뉴를 누르면 그 항목에 바로 활성 색상을 표시합니다.
+        // (이동한 메인 페이지에서는 홈·해당 섹션이 활성 상태로 표시됩니다.)
+        if (a.classList.contains('link')) {
+          nav.querySelectorAll('a.link').forEach(function(other){
+            var on = other === a;
+            other.classList.toggle('active', on);
+            if (on) other.setAttribute('aria-current', 'true');
+            else other.removeAttribute('aria-current');
+          });
+        }
+      });
+    });
+    document.addEventListener('keydown', function(e){
+      if (e.key === 'Escape' && nav.classList.contains('open')) {
+        setMenu(false);
+        navToggle.focus();
+      }
+    });
+    layoutNav();
+    window.addEventListener('resize', layoutNav);
+    window.addEventListener('orientationchange', layoutNav);
+    window.addEventListener('load', layoutNav);
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(layoutNav);
+    }
+  }
+
+})();
+</script>
+</body>
+</html>
