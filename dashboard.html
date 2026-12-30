@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<meta name="description" content="러닝 기록을 모아 거리, 페이스, 심박수로 실력 변화를 살펴보는 개인 대시보드입니다." />
+
+<title>방지원 — 러닝 대시보드</title>
+<meta property="og:type" content="website">
+<meta property="og:title" content="Jiwon Bang">
+<meta property="og:description" content="Personal website">
+<meta property="og:image" content="https://powerremit.github.io/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="apple-touch-icon" href="./apple-touch-icon.png">
+<link rel="manifest" href="./site.webmanifest">
+<meta name="theme-color" content="#14202e">
+<link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAAJ8ElEQVR42uWba4xdVRXHf2vvc+65j3ndmTtTrAItqA2FanwUqViQBIS0opJaAxh5BQUlvvWDxkfExAiKBFBaNNaIlViKNRVaQcACKT6DFFoLWMvQItPnvDozncc5ey8/nHunty2WDulMe6c72V/uOecm67/Xf631X3tv4dWHBRxAy4wZ9TIUzUeYD7wbeCNQzzE4FB0A6QB5CnR14vWB3q3ru9OnCy0sdwd+Iwf/Tfpia+vMOl8IPyPwKRE5FQFUUVWO5SEiIAIKit+CsiT2ekcKxMEgHADAuQE8nrSc/PbzEBZba9+q3qGqHlDAvDpox5gjpBMRMWIs3rstOHfD7q0bVh0Igj3I+GlnXGeMuVdESuqSpGywqRHjK4tamareORFpFmMvzzW29Q/2rnkytXWLrwJgoYXVrjRt1qeMCe9S9QreIxLUiNH/HwwRA3hQb2xwUa6+dWCw9+9rU5s3qlRcojRt1jki9jFV76tWfTINBZwYG2gSf7BCBwFMa+vMvBbssyJ2uqpzIJbJObyIiPe6M3bJzD3/3dhjAO8L9tPGhNPVu2QSGw9g1HtnbTAlDIIvA15aWmbUS120ASMnlnOcYXIPRQS87wxCO9NIfTRPjDnpODE+DYzqVawtxbFfYPB8CNmXO4+PIam9ysVGRWejKsfJ6u+LBaqC8C6DMLVc3spxBICgightRpACx++QYDxFicjhOVVFYB0NoTVuAIyMjOCcP6zK3YhgrR2dAN77CQFkXADw3nPim6ZSVygc1rtDwyP09fXTs2cPvXv6AKgr5IkyGRLnagsAay17+vr47je+yofnfwDnPNaaQ7p/HMf09Q+wfccuNjz3Amue+DMPPfo4HR3bKRab0HHsQwTjGmFEMMIhY4GIEEURURRRamnmjJkzuHTBh+jYtoNb7riLRT//FYV8Pu1xjAMG4577db/VBuc8zrnRmThHnCQkSYLz+55NfcMUbvnet7jtpu8wsHdvWdXWIAD7rzZYa/YLeIG1hEFAEARYYzAmfe69EscJn7zqcj5x6QJ6enpHA2TNUKCa5yJCkiR86es3sn3HLjJhiKJko4ipJ0zh7Dmzuej89yMiqCrGCKoG7z2fve5qlq24H+99bQJQHfFXP/QnNre/RDbK4svBTVXRW5SPfmQeSxb9iFw2SkGwBgFmvOVUTp1+Mpv+004uF+G91iYFABob62lqaqLY1EixqZHmYhOlliJTppRYdu/v+M19KxERnPPlpp4ShgGtpRaS0RYltQvAgUHQOUeSOLzzZPJ5/rlu/Wi82I9G3o+LWjlmFKAxgveefD43mjEqsWNwaIiO7TsIg/CI1wPBRBtqrSUI0ulHjREGh4YBuHjeBaP1gfceYwzrnv0X7S+9TKGQP+KBcMIB6OruoXt3F/1RNAqAMYZSc5Hvf+drzJ1zZtlwIUk81gp3/uxu4iQ5bHF1zAJgreUz115BZ1c3YRCgQCGf45RpJ3PO+97DG6a0lVNgyswwDFi6bAX3rVxFU2MDbhx0wYQAUFk5ay1f/fz1h0yTIoJXpbOzi5/+4tf84LbF1NfVjUsNcFQoMBLHaXA7oES01mKNwfu0abtpczuPrf0rCgwND5PP5cbFAyY8C2TCkCiTIVM9w7BsfLoHKyK89z3v5uGV97D6vl/yllOn09fXX7ulcHVJ/OyG5xgaHk55riBGKORztLWWaGkuplQoe4j3nrPPms2DK5Zy4SUfZ9PmdvK53BGlw4RqgTiOueyaG9jcvpVcJQsIhEFAU2MDp582g89dfzXnnzcX7xVrLXEc01pq5s4ffY8LPnzZEa8DJpwCURSRzVbNKMIYQ3dPLw+veYJ5C65g+e8ewJi0HA7DEOc8Z81+B+9/3xz6+gewxtQuAFotgKo6PUEQUGxqIhNluOnWO4njJFWEVd/Mfe+ZxHGMGKldAA4FTJIkZKOIHbs62d3ZlabPMk1EhJPeNBUjckQ7Q8fcbpCqEgaWKMrsy5KjhVRwsEqaDABU9hAymZDePX3MOv00motNo4VRRRjt6uws/1bDhdCrS+RUEnd2dfPGqSfw3W9+Zb9oXwHo6Wc2YIw5ohQIjoaLV08RIZfN0tZWYu6cM/niDdcy7eQTRzVBpTLs7u7l0cfWUneEFeGEaoEwDPnt0p+mkVwMoBgxFAp52lpLhGEwqgnSlVacSwjDkJtvW8TLr2yj1FxMN0tM+j1OobLv8DqACSaa628+ZdohqZCCJSSJIwgsYRiydNkKbl+8hGJTY9l4QQcG0//MZ9GBvSAGyUcwxn7huAHgvCdJ0pZXNWe9+v03C6R8qK/M84oUNsYyODjED2+/i5tuvZN8LlsO24IODBHNnkndpRdi25pxHbvou+cPjDy7CclnxwRCMF48b6ivG+38HNAVeM3vN7dv4cGH1/CLpffyzIbnKDY1pv8roANDZM9+Oy03fwGxBh2Jybz1JLJnzWL3F37I8LoXxgRCMB7GR1HEylV/5MX2raj619jVUUbimJ6ePbz8SgcvbHqRf2/azO6ubnLZ7D7OV9wlDKi/8mIQ8D19EFh07xCmqZ76Ky9meN2/jy4FvPfkslmW3P0bRuJ4jI1RQyYMyWYjSs1FvOo+40UgSbDFBuwJLehwDIFNfw8sOjSCndqKaSyggyNg5bBOPY0rBcZas1cKHq02vPqhtfi+AXxvP7bYgMYxWAvOQ87ie/rw/YNIJjzsnVQz3kFwLNM5d+iDEdbgBwYZ+O2jmLocEkVpEM1nkShD//JH0DgZU7l8TFSCY0AVU5dn4PePg7XUfewCTGMdbnsXfff8gcFH/oYp5MZUD0hp2ttq73ygCL5/L7axDlNswHX2on0DSF1+zIcIjKJ7aw4AVUxDAY0Tko5d4BxSX3g9JyjUoLKtXKpqrdEBI2nAS8/+jslw0m343QZ4ChEFfO15Aq/33IwKooI8bRAeYN8Vk+NkqCIIwiqTqNzvvdtWViH+eLAejFHvevAjy03vlmd6BFlkxArp7bDJvvjOGCuKWbJ76/PbDGCcCW/3PukQY+wk9wKPMcZ7123F3UzaVVgo3S8+1StwTRUNdHK6vjoRY0T8dTvbN+yAhWJho8JCu7dnzaZcQ6nf2OCiKirIpFl51IsNQ++SG3e/tP4n6d3B1a4szjcqnBsM9v7jyVxj615j7IWSnqlPRls0tbrqqk6MsWKs8S65sXPL+m9XLoke0J3Y4mGhHexZszbX2Po0yFwTBE2atiF8+ZpJLXhF+fqPKmKMsYFRrzvx/trOLet/XLkk+n/aMykdBnvWPG9yjb8KjE1U9M3G2AZB0sx57OsEETEi6UnLXaq6WN3QVZ1bN/7lMC5PV8a+F9umnzHFeXMJIvMFfScw5bD6WkeJ6wo7BVkn6GqXyIqu/z7zyoE2VY//AWgk5gIEGxNwAAAAAElFTkSuQmCC">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+<style>
+  /* 디자인 토큰·헤더·타이포는 메인 페이지(index.html)와 동일하게 유지합니다. */
+  :root{
+    --bg:#fbfcfd; --surface:#ffffff; --surface-2:#eef3f4;
+    --ink:#14202e; --ink-2:#43536a; --ink-3:#71809a; --muted:#71809a;
+    --line:#dde5ea; --accent:#0e7569; --accent-ink:#0a5a51; --accent-soft:#e2f1ee;
+    --amber:#b45309; --amber-soft:#fdf0dd;
+    --nav-bg:rgba(251,252,253,.88);
+    --shadow:0 18px 44px rgba(20,32,46,.10);
+    --radius:18px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0d141c; --surface:#141e29; --surface-2:#1a2735;
+      --ink:#edf2f7; --ink-2:#b8c4d4; --ink-3:#8b9bb0; --muted:#8b9bb0;
+      --line:#27374a; --accent:#2dd4bf; --accent-ink:#5eead4; --accent-soft:#12312d;
+      --amber:#fbbf24; --amber-soft:#33270e;
+      --nav-bg:rgba(13,20,28,.88);
+      --shadow:0 18px 44px rgba(0,0,0,.35);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} *{transition:none!important;animation:none!important} }
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Segoe UI","Malgun Gothic",sans-serif;
+    font-size:17px; line-height:1.75; letter-spacing:-.01em;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit}
+  button{font:inherit;cursor:pointer}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+
+  /* nav — 메인 페이지(index.html) 헤더와 구성·스타일 동일 (로고 없음) */
+  .nav{position:sticky;top:0;z-index:50;background:var(--nav-bg);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .nav-in{max-width:1080px;margin:0 auto;padding:0 24px;display:flex;flex-wrap:wrap;row-gap:0;align-items:center;gap:8px;min-height:56px}
+  .nav a.link{padding:8px 10px;min-height:40px;display:inline-flex;align-items:center;flex:none;text-decoration:none;font-size:15px;font-weight:600;color:var(--ink-2);border-radius:8px;white-space:nowrap}
+  .nav a.link:hover{color:var(--ink)}
+  .nav a.link.active{color:var(--accent-ink);background:var(--accent-soft)}
+  .nav .spacer{flex:1;order:1}
+  .nav a.mail{order:2;padding:8px 14px;min-height:40px;display:inline-flex;align-items:center;flex:none;border:1.5px solid var(--ink);border-radius:999px;text-decoration:none;font-size:14.5px;font-weight:700;white-space:nowrap}
+  .nav a.mail:hover{background:var(--ink);color:var(--bg)}
+
+  /* 오버플로 메뉴: 너비에 들어가는 항목은 헤더에 그대로 표시하고,
+     넘치는 항목(.in-overflow, JS가 너비를 재서 지정)만 햄버거
+     (가로 작대기 3줄) 버튼을 눌렀을 때 아래 목록으로 펼쳐집니다.
+     전부 들어가면 햄버거 버튼 자체가 숨겨집니다. */
+  .nav-toggle{
+    display:none;order:3;width:44px;height:44px;flex:none;
+    flex-direction:column;align-items:center;justify-content:center;gap:5px;
+    background:var(--surface);border:1px solid var(--line);border-radius:10px;color:var(--ink);
+  }
+  .nav.has-overflow .nav-toggle{display:inline-flex}
+  .nav-toggle span{display:block;width:20px;height:2px;border-radius:2px;background:currentColor;transition:transform .2s ease,opacity .2s ease}
+  .nav.open .nav-toggle span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+  .nav.open .nav-toggle span:nth-child(2){opacity:0}
+  .nav.open .nav-toggle span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+  .nav-toggle:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  .nav a.link.in-overflow,.nav a.mail.in-overflow{display:none}
+  .nav.open a.link.in-overflow{
+    order:4;flex:0 0 100%;display:flex;align-items:center;min-height:48px;
+    padding:10px;font-size:15.5px;border-top:1px solid var(--line);border-radius:0;
+  }
+  .nav.open a.mail.in-overflow{
+    order:5;display:inline-flex;justify-content:center;
+    margin:12px 0 10px 10px;padding:10px 18px;font-size:15px;
+  }
+  @media (max-width:720px){
+    .nav-in{padding:6px 12px;gap:2px;min-height:56px}
+    .nav a.link{padding:8px 7px;font-size:14px}
+    .nav a.link.home{font-size:15px;padding:8px 10px}
+  }
+
+  /* hero — 메인 페이지 히어로와 동일 (사진 없이 제목만) */
+  .hero{padding:72px 0 64px}
+  .hero .role{font-size:15px;font-weight:800;letter-spacing:.14em;color:var(--accent-ink);margin:0 0 14px}
+  .hero h1{font-size:clamp(44px,7vw,72px);line-height:1.08;margin:0 0 8px;font-weight:800;letter-spacing:-.03em}
+  .hero .sub{font-size:clamp(19px,2.6vw,24px);font-weight:700;color:var(--ink-2);margin:0 0 26px}
+  .hero .intro{font-size:18.5px;color:var(--ink-2);max-width:34em;margin:0;word-break:keep-all}
+  @media (max-width:820px){ .hero{padding:44px 0 48px} }
+
+
+  /* 러닝 대시보드 */
+  :root{--card:var(--surface);--ink2:var(--ink-2);--grid:#e4eaee;--axis:#b9c5ce;--s1:#257de0;--s2:#f47230;--up:#0aac23;--down:#dc3c3d;--flat:#878787;--upT:#006c10;--downT:#b3282a}
+  @media (prefers-color-scheme:dark){:root{--grid:#27374a;--axis:#4a5d73;--s1:#338ced;--s2:#e76624;--upT:#53c556;--downT:#ff8a8a}}
+  #run{font-size:15px;line-height:1.6;word-break:keep-all;padding-bottom:72px}
+  #run h2{font-size:20px;margin:0;line-height:1.4}#run h3{font-size:16px;margin:0;line-height:1.5}
+  .hero{padding:56px 0 20px}.hero .sub{word-break:keep-all}
+#run .sub{color:var(--ink2);font-size:13px;margin:2px 0 0}
+#run .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;min-width:0}
+#run .verdict{margin-top:20px}
+#run .vtop{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:24px;align-items:center;margin-bottom:20px}
+#run .big{font-size:52px;font-weight:700;line-height:1.1;margin:4px 0 6px}
+#run .rstats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+#run .rstat b{display:block;font-size:24px;line-height:1.3}#run .rstat span{font-size:13px;color:var(--ink2)}
+#run .kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:16px}
+#run .bar{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;margin:32px 0 12px}
+#run .seg{display:flex;gap:6px}#run .seg button{font:inherit;font-size:13px;padding:5px 12px;border:1px solid var(--axis);border-radius:8px;background:var(--card);color:var(--ink);cursor:pointer}
+#run .seg button[aria-pressed=true]{background:var(--ink);color:var(--card);border-color:var(--ink)}
+#run .gridc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+#run .wide{grid-column:1/-1}
+#run .legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--ink2);margin-top:8px}
+#run .legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
+#run svg{display:block;width:100%;margin-top:10px;overflow:visible}#run svg:focus-visible,#run button:focus-visible,#run summary:focus-visible{outline:2px solid var(--s1);outline-offset:3px;border-radius:6px}
+#run svg text{fill:var(--ink2);font-size:12px;font-variant-numeric:tabular-nums}#run svg text.v{fill:var(--ink);font-weight:600}
+#run #tip{position:fixed;pointer-events:none;background:var(--ink);color:var(--card);border-radius:8px;padding:8px 10px;font-size:13px;line-height:1.45;white-space:pre-line;opacity:0;z-index:9;max-width:260px}
+#run details{margin-top:16px}#run summary{cursor:pointer;font-weight:600}
+#run .scroll{overflow-x:auto;margin-top:12px}#run table{border-collapse:collapse;width:100%;font-size:13px;font-variant-numeric:tabular-nums}#run th,#run td{padding:6px 10px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}#run th{color:var(--ink2);font-weight:600}#run th:first-child,#run td:first-child{text-align:left}
+#run ul{margin:10px 0 0;padding-left:20px}#run li{margin:4px 0}
+@media (max-width:800px){#run .vtop,#run .gridc{grid-template-columns:minmax(0,1fr)}#run .kpis,#run .rstats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<nav class="nav" aria-label="페이지 목차">
+  <div class="nav-in" id="nav-menu">
+    <a class="link home" href="./index.html" aria-label="홈 — 메인 페이지 맨 위로">홈</a>
+    <a class="link" href="./index.html#how">일하는 방식</a>
+    <a class="link" href="./index.html#cases">대표 사례</a>
+    <a class="link" href="./index.html#dev">개발 경험</a>
+    <a class="link" href="./index.html#roles">직무별 경험</a>
+    <a class="link" href="./index.html#samples">샘플 양식</a>
+    <a class="link" href="./resume.html">경력 상세</a>
+    <a class="link" href="./ai-log.html">AI 활용 기록</a>
+    <a class="link active" href="./dashboard.html" aria-current="page">대시보드</a>
+    <div class="spacer"></div>
+    <a class="mail" href="mailto:powerremit@naver.com">이메일 보내기</a>
+    <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="nav-menu" aria-label="메뉴 열기">
+      <span aria-hidden="true"></span>
+      <span aria-hidden="true"></span>
+      <span aria-hidden="true"></span>
+    </button>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="role">대시보드</p>
+    <h1>러닝 기록</h1>
+    <p class="sub">삼성헬스에 쌓인 러닝 기록으로 거리, 페이스, 심박수를 함께 보고 실력 변화를 판단합니다.</p>
+  </div>
+</header>
+
+<main id="run" class="wrap">
+<p class="sub" id="range"></p>
+<section class="card verdict">
+  <div class="vtop">
+    <div><h2>현재 러닝 실력</h2><div class="big" id="hero"></div><p class="sub" id="why"></p></div>
+    <div class="rstats" id="stats"></div>
+  </div>
+  <h3>실력 지수: 심박 160으로 5km를 뛸 때의 예상 페이스</h3>
+  <p class="sub">선이 위로 갈수록 실력이 좋아진 것입니다. 선은 최근 60일의 중간값, 점은 러닝 한 번입니다.</p>
+  <div id="fit"></div>
+  <div class="legend"><span><b style="color:var(--upT)">▲</b> 향상</span><span><b style="color:var(--flat)">●</b> 유지</span><span><b style="color:var(--downT)">▼</b> 하락</span><span>– 기록이 적어 판단 보류</span></div>
+</section>
+
+<section class="kpis" id="kpis"></section>
+
+<div class="bar"><h2>월별 기록</h2><div class="seg" role="group" aria-label="월별 그래프 기간" id="seg"></div></div>
+<section class="gridc">
+  <div class="card"><h3>달린 거리</h3><p class="sub">km</p><div id="cKm"></div></div>
+  <div class="card"><h3>5km 최고 기록</h3><p class="sub">그달 러닝 중 가장 빠른 5km 구간, 위로 갈수록 빠름</p><div id="cB5"></div></div>
+  <div class="card"><h3>평균 페이스</h3><p class="sub">1km당 시간, 위로 갈수록 빠름</p><div id="cPace"></div></div>
+  <div class="card"><h3>평균 심박수</h3><p class="sub">bpm, 2025년 6월부터 측정</p><div id="cHr"></div></div>
+  <div class="card"><h3>5km 이상 달린 횟수</h3><p class="sub">회</p><div id="cLong"></div></div>
+  <div class="card"><h3>케이던스</h3><p class="sub">분당 걸음 수, 2024년 12월부터 측정</p><div id="cCad"></div></div>
+</section>
+
+<div class="bar"><h2>같은 계절끼리 비교</h2></div>
+<section class="card"><h3>9~12월 러닝의 심박과 페이스</h3><p class="sub">점이 왼쪽 위에 있을수록 낮은 심박으로 빠르게 달린 러닝입니다. 처음 5분은 제외했습니다.</p><div class="legend" id="scLeg"></div><div id="cSc"></div></section>
+
+<details class="card"><summary>월별 표로 보기</summary><div class="scroll"><table id="tM"></table></div></details>
+<details class="card" open><summary>계산 방법과 주의할 점</summary>
+<ul id="notes"></ul></details>
+<div id="tip" role="status"></div>
+</main>
+<script>
+const DATA={"runs":[{"s":"2020-07-22","est":false,"flag":false,"km":3.77,"min":25.8},{"s":"2020-07-27","est":false,"flag":false,"km":4.95,"min":37.2},{"s":"2020-07-30","est":false,"flag":false,"km":3.65,"min":23.6},{"s":"2020-08-06","est":false,"flag":false,"km":3.41,"min":25.8},{"s":"2020-08-24","est":false,"flag":false,"km":4.13,"min":29.2},{"s":"2020-11-21","est":false,"flag":false,"km":4.83,"min":34.9},{"s":"2020-12-16","est":false,"flag":false,"km":1.32,"min":12.7},{"s":"2020-12-21","est":false,"flag":false,"km":5.1,"min":39.4},{"s":"2021-02-25","est":false,"flag":false,"km":4.52,"min":32.4},{"s":"2021-05-17","est":false,"flag":false,"km":4.13,"min":27.8},{"s":"2024-04-24","est":false,"flag":false,"km":3.27,"min":24.7},{"s":"2024-05-03","est":false,"flag":false,"km":1.75,"min":11.7},{"s":"2024-05-13","est":false,"flag":false,"km":3.56,"min":24.0},{"s":"2024-06-09","est":false,"flag":false,"km":3.32,"min":26.8},{"s":"2024-07-21","est":false,"flag":false,"km":2.58,"min":16.7},{"s":"2024-08-05","est":false,"flag":false,"km":2.52,"min":22.9},{"s":"2024-09-12","est":false,"flag":false,"km":3.09,"min":21.9},{"s":"2024-09-17","est":false,"flag":false,"km":3.12,"min":22.0},{"s":"2024-09-26","est":false,"flag":false,"km":3.86,"min":26.0},{"s":"2024-10-02","est":false,"flag":false,"km":3.82,"min":30.8},{"s":"2024-10-04","est":false,"flag":false,"km":2.04,"min":16.0},{"s":"2024-10-09","est":false,"flag":false,"km":3.94,"min":25.8},{"s":"2024-10-23","est":false,"flag":false,"km":4.11,"min":34.0},{"s":"2024-10-31","est":false,"flag":false,"km":2.91,"min":21.8},{"s":"2024-11-07","est":false,"flag":false,"km":3.13,"min":17.0},{"s":"2024-11-13","est":false,"flag":false,"km":4.91,"min":38.0},{"s":"2024-11-17","est":false,"flag":false,"km":5.35,"min":34.9},{"s":"2024-11-22","est":false,"flag":false,"km":4.12,"min":25.5},{"s":"2024-12-04","est":false,"flag":false,"km":2.36,"min":13.0,"cad":173.0},{"s":"2024-12-10","est":false,"flag":false,"km":1.6,"min":10.0},{"s":"2024-12-11","est":false,"flag":false,"km":3.99,"min":23.3,"cad":169.0},{"s":"2024-12-15","est":false,"flag":false,"km":5.67,"min":29.8},{"s":"2025-01-01","est":false,"flag":false,"km":4.01,"min":23.8,"cad":169.0},{"s":"2025-01-07","est":false,"flag":false,"km":3.95,"min":25.4,"cad":164.0},{"s":"2025-02-13","est":false,"flag":false,"km":2.69,"min":16.3,"cad":157.0},{"s":"2025-02-27","est":false,"flag":false,"km":3.01,"min":16.1,"cad":163.0},{"s":"2025-03-05","est":false,"flag":false,"km":4.02,"min":24.3,"cad":161.0},{"s":"2025-03-07","est":false,"flag":false,"km":3.28,"min":23.0},{"s":"2025-03-18","est":false,"flag":false,"km":4.02,"min":26.7,"cad":163.0},{"s":"2025-04-01","est":false,"flag":false,"km":3.01,"min":18.2,"cad":156.0},{"s":"2025-04-03","est":false,"flag":false,"km":0.46,"min":3.3,"cad":153.0},{"s":"2025-04-07","est":false,"flag":false,"km":3.87,"min":26.6},{"s":"2025-04-09","est":false,"flag":false,"km":3.43,"min":23.5},{"s":"2025-04-13","est":false,"flag":false,"km":2.88,"min":22.9},{"s":"2025-04-23","est":false,"flag":false,"km":3.04,"min":18.9,"cad":158.0},{"s":"2025-04-24","est":false,"flag":false,"km":3.0,"min":17.1,"cad":162.0},{"s":"2025-04-29","est":false,"flag":false,"km":3.0,"min":16.1,"cad":160.0},{"s":"2025-05-06","est":false,"flag":false,"km":4.01,"min":24.3,"cad":157.0},{"s":"2025-05-08","est":false,"flag":false,"km":8.98,"min":56.5,"cad":160.0,"b5":1863.64},{"s":"2025-05-21","est":false,"flag":false,"km":3.0,"min":17.7,"cad":161.0},{"s":"2025-05-23","est":false,"flag":false,"km":4.02,"min":23.0,"cad":165.0},{"s":"2025-05-23","est":false,"flag":false,"km":1.0,"min":6.6,"cad":163.0},{"s":"2025-05-25","est":false,"flag":false,"km":4.11,"min":24.0,"cad":164.0},{"s":"2025-05-27","est":false,"flag":false,"km":3.99,"min":23.7,"cad":162.0},{"s":"2025-05-31","est":false,"flag":false,"km":3.89,"min":23.5,"cad":165.0},{"s":"2025-06-01","est":false,"flag":false,"km":5.01,"min":28.9,"cad":165.0,"b5":1721.472},{"s":"2025-06-03","est":false,"flag":false,"km":3.02,"min":16.1,"cad":162.0},{"s":"2025-06-05","est":false,"flag":false,"km":3.91,"min":24.0,"cad":158.0},{"s":"2025-06-07","est":false,"flag":false,"km":0.19,"min":1.2,"cad":158.0},{"s":"2025-06-08","est":false,"flag":false,"km":5.34,"min":36.0},{"s":"2025-06-12","est":false,"flag":false,"km":4.15,"min":25.9},{"s":"2025-06-15","est":false,"flag":false,"km":1.0,"min":5.2,"hr":143.0,"cad":139.0},{"s":"2025-06-15","est":false,"flag":false,"km":5.01,"min":27.3,"hr":168.0,"cad":162.0,"b5":1630.006,"v":3.125,"h":176.589,"adj":361.357},{"s":"2025-06-17","est":false,"flag":false,"km":7.38,"min":61.6,"hr":134.0,"cad":145.0,"b5":2435.567},{"s":"2025-06-19","est":false,"flag":false,"km":0.25,"min":1.7,"hr":130.0,"cad":167.0},{"s":"2025-06-19","est":false,"flag":false,"km":2.25,"min":16.2,"hr":158.0,"cad":152.0},{"s":"2025-06-25","est":false,"flag":false,"km":4.1,"min":25.5,"hr":165.0,"cad":158.0,"v":2.775,"h":172.693,"adj":406.837},{"s":"2025-06-26","est":false,"flag":false,"km":2.0,"min":13.9,"hr":146.0,"cad":159.0},{"s":"2025-06-30","est":false,"flag":false,"km":5.04,"min":30.1,"hr":166.0,"cad":164.0,"b5":1780.138,"v":2.825,"h":175.12,"adj":399.93},{"s":"2025-07-06","est":false,"flag":false,"km":3.01,"min":17.4,"hr":170.0,"cad":164.0,"v":2.99,"h":180.817,"adj":409.032},{"s":"2025-07-10","est":true,"flag":false,"km":5.02,"min":31.2,"hr":157.0,"cad":160.0,"b5":1885.867,"v":2.68,"h":162.502,"adj":380.735},{"s":"2025-07-12","est":true,"flag":false,"km":3.01,"min":17.1,"hr":173.0,"cad":161.0,"v":3.019,"h":180.881,"adj":404.478},{"s":"2025-07-20","est":true,"flag":false,"km":3.31,"min":18.6,"hr":166.0,"cad":163.0,"v":3.073,"h":177.479,"adj":382.551},{"s":"2025-07-20","est":true,"flag":false,"km":1.7,"min":11.3,"hr":170.0,"cad":163.0},{"s":"2025-07-27","est":true,"flag":false,"km":4.51,"min":26.6,"hr":168.0,"cad":162.0,"v":2.865,"h":175.281,"adj":398.173},{"s":"2025-07-30","est":true,"flag":false,"km":3.75,"min":21.9,"hr":166.0,"cad":161.0,"v":2.91,"h":173.635,"adj":391.334},{"s":"2025-08-03","est":true,"flag":false,"km":3.0,"min":16.1,"hr":161.0,"cad":159.0,"v":3.264,"h":176.008,"adj":354.346},{"s":"2025-08-10","est":true,"flag":false,"km":5.02,"min":30.3,"hr":166.0,"cad":162.0,"b5":1805.409,"v":2.848,"h":172.432,"adj":387.606},{"s":"2025-08-11","est":true,"flag":false,"km":1.01,"min":6.0,"hr":148.0,"cad":162.0},{"s":"2025-08-17","est":true,"flag":false,"km":4.0,"min":25.0,"hr":160.0,"cad":161.0,"v":2.755,"h":166.431,"adj":389.322},{"s":"2025-08-20","est":true,"flag":false,"km":5.0,"min":29.2,"hr":169.0,"cad":167.0,"b5":1748.184,"v":2.895,"h":173.859,"adj":385.264},{"s":"2025-08-25","est":true,"flag":false,"km":6.02,"min":39.4,"hr":159.0,"cad":162.0,"b5":1885.83,"v":2.611,"h":163.455,"adj":386.857},{"s":"2025-08-28","est":true,"flag":false,"km":3.0,"min":17.5,"hr":157.0,"cad":161.0,"v":3.023,"h":167.207,"adj":360.756},{"s":"2025-09-02","est":true,"flag":false,"km":4.01,"min":22.6,"hr":164.0,"cad":163.0,"v":3.027,"h":170.58,"adj":363.498},{"s":"2025-09-03","est":true,"flag":false,"km":3.01,"min":20.7,"hr":141.0,"cad":162.0,"v":2.492,"h":146.69,"adj":372.517},{"s":"2025-09-07","est":true,"flag":false,"km":3.01,"min":18.5,"hr":156.0,"cad":163.0,"v":2.788,"h":162.5,"adj":378.95},{"s":"2025-09-07","est":true,"flag":false,"km":0.8,"min":5.1,"hr":145.0,"cad":163.0},{"s":"2025-09-09","est":true,"flag":false,"km":3.03,"min":17.1,"hr":166.0,"cad":165.0,"v":3.023,"h":176.057,"adj":387.341},{"s":"2025-09-09","est":true,"flag":false,"km":0.68,"min":4.8,"hr":162.0,"cad":166.0},{"s":"2025-09-10","est":true,"flag":true,"km":4.01,"min":26.2,"hr":160.0,"cad":144.0},{"s":"2025-09-15","est":true,"flag":false,"km":4.03,"min":23.9,"hr":161.0,"cad":164.0,"v":2.91,"h":167.41,"adj":369.902},{"s":"2025-09-18","est":true,"flag":false,"km":6.02,"min":38.5,"hr":165.0,"cad":164.0,"b5":1900.354,"v":2.611,"h":169.158,"adj":406.238},{"s":"2025-09-20","est":true,"flag":false,"km":3.01,"min":17.0,"hr":166.0,"cad":164.0,"v":2.99,"h":175.32,"adj":390.08},{"s":"2025-09-21","est":true,"flag":false,"km":3.01,"min":19.1,"hr":155.0,"cad":167.0,"v":2.735,"h":162.243,"adj":385.854},{"s":"2025-09-23","est":true,"flag":false,"km":1.53,"min":9.4,"cad":161.0},{"s":"2025-09-23","est":true,"flag":false,"km":2.0,"min":10.9,"hr":174.0,"cad":167.0},{"s":"2025-09-24","est":true,"flag":false,"km":6.01,"min":40.2,"hr":160.0,"cad":164.0,"b5":1978.507,"v":2.513,"h":163.604,"adj":402.738},{"s":"2025-09-29","est":true,"flag":false,"km":4.7,"min":32.2,"hr":142.0,"cad":162.0,"v":2.465,"h":146.028,"adj":363.262},{"s":"2025-10-02","est":true,"flag":false,"km":3.01,"min":17.8,"hr":159.0,"cad":163.0,"v":2.926,"h":169.665,"adj":381.429},{"s":"2025-10-04","est":true,"flag":false,"km":3.03,"min":19.1,"hr":151.0,"cad":158.0,"v":2.741,"h":159.482,"adj":376.263},{"s":"2025-10-05","est":true,"flag":false,"km":1.86,"min":12.6,"hr":154.0,"cad":160.0},{"s":"2025-10-07","est":true,"flag":false,"km":4.01,"min":24.9,"hr":159.0,"cad":164.0,"v":2.727,"h":165.364,"adj":389.984},{"s":"2025-10-14","est":true,"flag":false,"km":3.06,"min":19.6,"hr":157.0,"cad":160.0,"v":2.722,"h":163.447,"adj":391.392},{"s":"2025-10-16","est":true,"flag":true,"km":1.44,"min":11.1,"hr":153.0,"cad":147.0},{"s":"2025-10-20","est":true,"flag":false,"km":3.6,"min":21.6,"hr":167.0,"cad":163.0,"v":2.858,"h":169.021,"adj":385.217},{"s":"2025-10-21","est":true,"flag":false,"km":0.53,"min":3.2,"hr":151.0,"cad":168.0},{"s":"2025-10-21","est":true,"flag":false,"km":1.01,"min":6.0,"hr":154.0,"cad":166.0},{"s":"2025-10-23","est":true,"flag":false,"km":4.01,"min":23.1,"hr":160.0,"cad":167.0,"v":3.022,"h":167.784,"adj":356.312},{"s":"2025-10-27","est":true,"flag":false,"km":5.03,"min":30.7,"cad":162.0,"b5":1824.519},{"s":"2025-10-29","est":true,"flag":false,"km":5.01,"min":30.4,"hr":157.0,"cad":164.0,"b5":1817.83,"v":2.797,"h":162.578,"adj":364.666},{"s":"2025-11-03","est":true,"flag":false,"km":5.01,"min":30.6,"hr":161.0,"cad":159.0,"b5":1826.145,"v":2.785,"h":164.739,"adj":372.725},{"s":"2025-11-04","est":true,"flag":true,"km":1.01,"min":7.7,"hr":137.0,"cad":154.0},{"s":"2025-11-10","est":true,"flag":false,"km":3.78,"min":24.4,"hr":153.0,"cad":160.0,"v":2.602,"h":159.674,"adj":392.107},{"s":"2025-11-17","est":true,"flag":false,"km":3.69,"min":23.1,"hr":158.0,"cad":165.0,"v":2.737,"h":165.592,"adj":391.557},{"s":"2025-11-17","est":true,"flag":false,"km":1.17,"min":7.1,"hr":164.0,"cad":172.0},{"s":"2025-11-26","est":true,"flag":false,"km":5.0,"min":29.5,"hr":160.0,"cad":163.0,"b5":1766.124,"v":2.887,"h":167.051,"adj":365.727},{"s":"2025-11-28","est":true,"flag":true,"km":4.46,"min":37.4,"hr":132.0,"cad":142.0},{"s":"2025-12-01","est":true,"flag":false,"km":4.97,"min":30.8,"hr":158.0,"cad":166.0,"v":2.749,"h":163.962,"adj":375.647},{"s":"2025-12-08","est":true,"flag":false,"km":5.05,"min":29.0,"hr":165.0,"cad":171.0,"b5":1711.308,"v":2.963,"h":171.565,"adj":368.276},{"s":"2025-12-08","est":true,"flag":false,"km":0.18,"min":1.2,"hr":155.0,"cad":167.0},{"s":"2025-12-09","est":true,"flag":false,"km":1.06,"min":7.5,"hr":146.0,"cad":156.0},{"s":"2025-12-12","est":true,"flag":false,"km":4.61,"min":29.2,"hr":160.0,"cad":168.0,"v":2.666,"h":165.143,"adj":394.311},{"s":"2025-12-22","est":true,"flag":false,"km":2.71,"min":15.1,"hr":161.0,"cad":169.0},{"s":"2025-12-22","est":true,"flag":false,"km":2.22,"min":13.9,"hr":162.0,"cad":168.0},{"s":"2025-12-30","est":true,"flag":false,"km":6.02,"min":37.1,"hr":161.0,"cad":165.0,"b5":1807.378,"v":2.754,"h":167.581,"adj":378.968},{"s":"2026-01-05","est":true,"flag":false,"km":5.13,"min":32.0,"hr":160.0,"cad":168.0,"b5":1860.63,"v":2.716,"h":165.626,"adj":384.474},{"s":"2026-01-08","est":true,"flag":false,"km":0.89,"min":6.5,"cad":156.0},{"s":"2026-01-13","est":true,"flag":false,"km":1.94,"min":12.4,"hr":150.0,"cad":166.0},{"s":"2026-01-13","est":true,"flag":false,"km":1.69,"min":11.1,"hr":145.0,"cad":165.0},{"s":"2026-01-19","est":true,"flag":false,"km":5.45,"min":32.3,"hr":163.0,"cad":168.0,"b5":1748.119,"v":2.863,"h":168.198,"adj":369.299},{"s":"2026-01-22","est":true,"flag":false,"km":4.29,"min":30.0,"hr":158.0,"cad":162.0,"v":2.43,"h":162.03,"adj":425.223},{"s":"2026-01-23","est":true,"flag":false,"km":2.0,"min":12.9,"cad":160.0},{"s":"2026-01-26","est":true,"flag":false,"km":1.84,"min":13.3,"cad":158.0},{"s":"2026-01-27","est":true,"flag":false,"km":7.01,"min":42.5,"hr":159.0,"cad":165.0,"b5":1815.805,"v":2.765,"h":162.789,"adj":357.034},{"s":"2026-02-02","est":true,"flag":false,"km":4.0,"min":25.5,"hr":155.0,"cad":164.0,"v":2.7,"h":162.249,"adj":384.034},{"s":"2026-02-09","est":true,"flag":false,"km":4.05,"min":24.9,"hr":156.0,"cad":165.0,"v":2.769,"h":165.139,"adj":382.771},{"s":"2026-02-17","est":true,"flag":false,"km":5.04,"min":30.7,"hr":158.0,"cad":167.0,"b5":1813.499,"v":2.787,"h":164.518,"adj":371.571},{"s":"2026-02-24","est":true,"flag":false,"km":3.01,"min":18.6,"hr":157.0,"cad":160.0,"v":2.817,"h":165.707,"adj":384.8},{"s":"2026-02-25","est":true,"flag":false,"km":4.02,"min":23.2,"hr":164.0,"cad":165.0,"v":2.933,"h":171.495,"adj":379.092},{"s":"2026-02-25","est":true,"flag":false,"km":0.51,"min":3.0,"hr":154.0,"cad":166.0},{"s":"2026-03-03","est":true,"flag":false,"km":5.0,"min":29.1,"hr":165.0,"cad":168.0,"b5":1737.47,"v":2.904,"h":171.425,"adj":376.3},{"s":"2026-03-11","est":true,"flag":false,"km":3.01,"min":17.2,"hr":164.0,"cad":168.0,"v":3.021,"h":173.731,"adj":380.325},{"s":"2026-03-12","est":true,"flag":false,"km":4.02,"min":23.7,"hr":159.0,"cad":167.0,"v":2.854,"h":164.94,"adj":370.279},{"s":"2026-03-16","est":true,"flag":false,"km":4.0,"min":24.4,"hr":160.0,"cad":163.0,"v":2.819,"h":168.133,"adj":385.26},{"s":"2026-03-19","est":true,"flag":false,"km":5.52,"min":37.9,"hr":151.0,"cad":160.0,"b5":2050.935,"v":2.437,"h":154.977,"adj":388.99},{"s":"2026-03-22","est":true,"flag":false,"km":5.02,"min":30.3,"hr":157.0,"cad":164.0,"b5":1804.615,"v":2.884,"h":165.171,"adj":360.572},{"s":"2026-03-25","est":true,"flag":false,"km":6.01,"min":39.2,"hr":162.0,"cad":162.0,"b5":1948.285,"v":2.56,"h":165.236,"adj":400.814},{"s":"2026-03-31","est":true,"flag":true,"km":1.0,"min":7.9,"hr":132.0,"cad":148.0},{"s":"2026-03-31","est":true,"flag":false,"km":5.01,"min":34.2,"hr":151.0,"cad":162.0,"b5":2039.934,"v":2.437,"h":154.627,"adj":391.55},{"s":"2026-04-02","est":true,"flag":false,"km":5.01,"min":37.8,"hr":140.0,"cad":157.0,"b5":2256.818,"v":2.212,"h":142.378,"adj":385.685},{"s":"2026-04-06","est":true,"flag":true,"km":6.0,"min":46.6,"hr":145.0,"cad":155.0,"b5":2269.502,"v":2.172,"h":144.745,"adj":392.313},{"s":"2026-04-10","est":true,"flag":false,"km":4.02,"min":27.9,"hr":156.0,"cad":159.0,"v":2.449,"h":159.039,"adj":412.694},{"s":"2026-04-13","est":true,"flag":true,"km":5.01,"min":40.3,"hr":142.0,"cad":154.0,"b5":2407.43,"v":2.055,"h":143.91,"adj":416.07},{"s":"2026-04-15","est":true,"flag":false,"km":5.03,"min":30.9,"hr":167.0,"cad":166.0,"b5":1836.96,"v":2.783,"h":174.349,"adj":404.154},{"s":"2026-04-17","est":true,"flag":false,"km":4.95,"min":37.4,"hr":146.0,"cad":160.0,"v":2.221,"h":147.652,"adj":402.381},{"s":"2026-04-19","est":true,"flag":false,"km":7.04,"min":48.4,"hr":159.0,"cad":165.0,"b5":2052.438,"v":2.429,"h":161.809,"adj":401.986},{"s":"2026-04-21","est":true,"flag":true,"km":4.33,"min":33.6,"hr":156.0,"cad":169.0},{"s":"2026-04-22","est":true,"flag":false,"km":4.01,"min":25.8,"hr":153.0,"cad":168.0,"v":2.698,"h":157.829,"adj":370.694},{"s":"2026-04-23","est":true,"flag":false,"km":5.77,"min":38.2,"hr":150.0,"cad":167.0,"b5":1957.299,"v":2.544,"h":153.8,"adj":368.378},{"s":"2026-04-28","est":true,"flag":false,"km":5.42,"min":34.4,"hr":156.0,"cad":168.0,"b5":1874.127,"v":2.678,"h":160.929,"adj":373.456},{"s":"2026-04-30","est":true,"flag":false,"km":5.02,"min":28.5,"hr":163.0,"cad":174.0,"b5":1686.976,"v":2.991,"h":167.301,"adj":352.881},{"s":"2026-05-04","est":true,"flag":false,"km":7.02,"min":44.2,"hr":154.0,"cad":170.0,"b5":1859.306,"v":2.675,"h":157.112,"adj":352.922},{"s":"2026-05-07","est":true,"flag":false,"km":2.65,"min":16.8,"hr":145.0,"cad":165.0},{"s":"2026-05-07","est":true,"flag":false,"km":0.4,"min":2.6,"hr":138.0,"cad":166.0},{"s":"2026-05-11","est":true,"flag":false,"km":3.48,"min":21.7,"hr":146.0,"cad":167.0,"v":2.768,"h":153.495,"adj":352.659},{"s":"2026-05-12","est":true,"flag":false,"km":7.02,"min":44.7,"hr":162.0,"cad":169.0,"b5":1908.511,"v":2.613,"h":165.922,"adj":387.395},{"s":"2026-05-14","est":true,"flag":false,"km":2.19,"min":14.2,"hr":155.0,"cad":164.0},{"s":"2026-05-14","est":true,"flag":false,"km":2.03,"min":12.2,"hr":162.0,"cad":168.0},{"s":"2026-05-18","est":true,"flag":false,"km":3.02,"min":21.4,"hr":148.0,"cad":158.0,"v":2.368,"h":150.343,"adj":402.968},{"s":"2026-05-19","est":true,"flag":false,"km":5.02,"min":32.7,"hr":150.0,"cad":165.0,"b5":1944.943,"v":2.622,"h":154.314,"adj":364.15},{"s":"2026-05-21","est":true,"flag":false,"km":5.06,"min":30.0,"hr":155.0,"cad":169.0,"b5":1745.114,"v":2.906,"h":161.645,"adj":348.02},{"s":"2026-05-27","est":true,"flag":false,"km":5.38,"min":33.8,"hr":153.0,"cad":165.0,"b5":1864.508,"v":2.72,"h":159.101,"adj":362.614},{"s":"2026-05-30","est":true,"flag":true,"km":1.03,"min":8.0,"hr":129.0,"cad":159.0},{"s":"2026-05-31","est":true,"flag":false,"km":5.03,"min":31.5,"hr":152.0,"cad":167.0,"b5":1863.781,"v":2.742,"h":156.055,"adj":353.581},{"s":"2026-06-02","est":true,"flag":false,"km":5.02,"min":29.3,"hr":162.0,"cad":169.0,"b5":1739.565,"v":2.951,"h":168.205,"adj":360.395},{"s":"2026-06-04","est":true,"flag":false,"km":3.46,"min":23.9,"hr":138.0,"cad":164.0,"v":2.457,"h":143.304,"adj":364.373},{"s":"2026-06-12","est":true,"flag":false,"km":6.0,"min":41.0,"hr":159.0,"cad":167.0,"b5":2036.149,"v":2.444,"h":162.364,"adj":409.762},{"s":"2026-06-15","est":true,"flag":true,"km":1.02,"min":8.6,"hr":129.0,"cad":151.0},{"s":"2026-06-22","est":true,"flag":false,"km":5.01,"min":31.1,"hr":154.0,"cad":169.0,"b5":1852.777,"v":2.772,"h":160.414,"adj":361.895},{"s":"2026-06-25","est":true,"flag":false,"km":5.01,"min":30.7,"hr":154.0,"cad":169.0},{"s":"2026-06-29","est":true,"flag":false,"km":5.02,"min":31.5,"hr":161.0,"cad":167.0,"b5":1867.386,"v":2.647,"h":165.019,"adj":393.833},{"s":"2026-07-01","est":true,"flag":false,"km":3.02,"min":17.7,"hr":156.0,"cad":173.0,"v":2.878,"h":164.205,"adj":371.391},{"s":"2026-07-01","est":true,"flag":false,"km":1.06,"min":6.7,"hr":153.0,"cad":170.0},{"s":"2026-07-07","est":true,"flag":false,"km":4.39,"min":28.7,"hr":158.0,"cad":166.0,"v":2.582,"h":163.076,"adj":402.121},{"s":"2026-07-13","est":true,"flag":false,"km":3.98,"min":29.4,"hr":153.0,"cad":161.0,"v":2.295,"h":155.932,"adj":428.467},{"s":"2026-07-21","est":true,"flag":false,"km":5.03,"min":32.8,"hr":160.0,"cad":166.0,"b5":1950.249,"v":2.579,"h":164.78,"adj":403.684},{"s":"2026-07-23","est":true,"flag":false,"km":3.29,"min":21.7,"hr":154.0,"cad":163.0,"v":2.523,"h":159.347,"adj":407.327},{"s":"2026-07-27","est":true,"flag":true,"km":1.08,"min":8.6,"hr":148.0,"cad":148.0},{"s":"2026-07-29","est":true,"flag":false,"km":4.04,"min":26.7,"hr":163.0,"cad":161.0,"v":2.574,"h":168.515,"adj":426.614},{"s":"2026-07-30","est":true,"flag":false,"km":1.34,"min":8.9,"hr":163.0,"cad":162.0},{"s":"2026-08-03","est":true,"flag":true,"km":0.22,"min":1.9,"hr":141.0,"cad":157.0},{"s":"2026-08-04","est":true,"flag":false,"km":1.54,"min":10.3,"hr":159.0,"cad":165.0},{"s":"2026-08-06","est":true,"flag":false,"km":3.02,"min":20.4,"hr":158.0,"cad":163.0,"v":2.469,"h":163.862,"adj":436.463},{"s":"2026-08-10","est":true,"flag":true,"km":0.98,"min":12.1,"hr":145.0,"cad":137.0},{"s":"2026-08-18","est":true,"flag":false,"km":3.42,"min":23.4,"hr":166.0,"cad":162.0,"v":2.445,"h":169.152,"adj":460.439},{"s":"2026-08-30","est":true,"flag":true,"km":1.73,"min":15.1,"hr":149.0,"cad":159.0},{"s":"2026-09-04","est":true,"flag":true,"km":0.62,"min":5.9,"hr":155.0,"cad":151.0},{"s":"2026-09-16","est":true,"flag":false,"km":3.02,"min":18.2,"hr":156.0,"cad":167.0,"v":2.866,"h":167.975,"adj":384.728},{"s":"2026-09-17","est":true,"flag":false,"km":5.51,"min":38.3,"hr":150.0,"cad":164.0,"b5":2028.783,"v":2.47,"h":154.806,"adj":383.652},{"s":"2026-10-06","est":true,"flag":false,"km":0.67,"min":4.7,"hr":125.0,"cad":160.0},{"s":"2026-10-06","est":true,"flag":false,"km":0.65,"min":4.0,"hr":143.0,"cad":165.0},{"s":"2026-10-13","est":true,"flag":false,"km":7.07,"min":50.8,"hr":151.0,"cad":165.0,"b5":2117.717,"v":2.351,"h":154.495,"adj":389.324},{"s":"2026-10-21","est":true,"flag":false,"km":4.0,"min":23.3,"hr":162.0,"cad":171.0,"v":2.831,"h":170.658,"adj":391.66},{"s":"2026-10-26","est":true,"flag":false,"km":5.52,"min":38.1,"hr":150.0,"cad":165.0,"b5":2038.777,"v":2.44,"h":154.563,"adj":387.182},{"s":"2026-10-28","est":true,"flag":true,"km":1.69,"min":15.4,"hr":145.0,"cad":150.0},{"s":"2026-11-16","est":true,"flag":false,"km":7.01,"min":47.7,"hr":154.0,"cad":165.0,"b5":1978.813,"v":2.476,"h":157.37,"adj":380.414},{"s":"2026-11-25","est":true,"flag":false,"km":5.03,"min":33.4,"hr":150.0,"cad":163.0,"b5":1986.247,"v":2.486,"h":155.331,"adj":386.32},{"s":"2026-11-29","est":true,"flag":false,"km":4.01,"min":24.2,"hr":154.0,"cad":170.0,"v":2.827,"h":160.426,"adj":360.98},{"s":"2026-11-30","est":true,"flag":true,"km":3.04,"min":23.4,"hr":133.0,"cad":161.0,"v":2.176,"h":134.396,"adj":379.407},{"s":"2026-12-08","est":true,"flag":false,"km":2.35,"min":15.9,"hr":148.0,"cad":166.0},{"s":"2026-12-20","est":true,"flag":false,"km":6.52,"min":40.0,"hr":163.0,"cad":172.0,"b5":1811.881,"v":2.754,"h":169.252,"adj":380.677},{"s":"2026-12-29","est":true,"flag":false,"km":5.65,"min":40.0,"hr":149.0,"cad":164.0,"b5":2093.744,"v":2.388,"h":150.49,"adj":381.004}],"months":[{"m":"2025-06","now":399.93,"n":3,"prev":null,"pn":0,"gain":null,"se":null,"st":"hold"},{"m":"2025-07","now":398.173,"n":9,"prev":null,"pn":0,"gain":null,"se":null,"st":"hold"},{"m":"2025-08","now":387.231,"n":12,"prev":399.93,"pn":3,"gain":12.699,"se":18.627,"st":"hold"},{"m":"2025-09","now":385.559,"n":16,"prev":398.173,"pn":9,"gain":12.614,"se":7.985,"st":"up"},{"m":"2025-10","now":381.429,"n":17,"prev":387.231,"pn":12,"gain":5.803,"se":7.137,"st":"flat"},{"m":"2025-11","now":381.429,"n":11,"prev":385.559,"pn":16,"gain":4.13,"se":6.682,"st":"flat"},{"m":"2025-12","now":377.307,"n":8,"prev":383.323,"pn":16,"gain":6.016,"se":6.633,"st":"flat"},{"m":"2026-01","now":378.968,"n":7,"prev":376.263,"pn":11,"gain":-2.704,"se":11.623,"st":"flat"},{"m":"2026-02","now":382.771,"n":9,"prev":377.307,"pn":8,"gain":-5.464,"se":9.274,"st":"flat"},{"m":"2026-03","now":382.771,"n":13,"prev":378.968,"pn":7,"gain":-3.803,"se":11.182,"st":"flat"},{"m":"2026-04","now":385.685,"n":19,"prev":382.771,"pn":9,"gain":-2.914,"se":9.299,"st":"flat"},{"m":"2026-05","now":373.456,"n":19,"prev":382.771,"pn":13,"gain":9.314,"se":7.486,"st":"flat"},{"m":"2026-06","now":362.614,"n":13,"prev":385.685,"pn":19,"gain":23.071,"se":8.809,"st":"up"},{"m":"2026-07","now":402.121,"n":11,"prev":372.075,"pn":18,"gain":-30.046,"se":11.806,"st":"down"},{"m":"2026-08","now":426.614,"n":7,"prev":363.382,"pn":14,"gain":-63.232,"se":12.026,"st":"down"},{"m":"2026-09","now":410.595,"n":4,"prev":402.903,"pn":10,"gain":-7.693,"se":25.849,"st":"flat"},{"m":"2026-10","now":387.182,"n":5,"prev":426.614,"pn":7,"gain":39.432,"se":10.173,"st":"up"},{"m":"2026-11","now":386.32,"n":7,"prev":410.595,"pn":4,"gain":24.275,"se":24.536,"st":"flat"},{"m":"2026-12","now":380.545,"n":6,"prev":387.182,"pn":5,"gain":6.637,"se":4.839,"st":"flat"}]};
+const $=i=>document.getElementById(i),pf=s=>{s=Math.round(s);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+const med=a=>{a=[...a].sort((x,y)=>x-y);const n=a.length;return n%2?a[n>>1]:(a[n/2-1]+a[n/2])/2},sum=a=>a.reduce((x,y)=>x+y,0);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const ml=m=>m.slice(0,4)+'년 '+(+m.slice(5))+'월';
+const ST={up:['▲','향상','--up','--upT'],flat:['●','유지','--flat','--ink2'],down:['▼','하락','--down','--downT'],hold:['–','판단 보류','--axis','--ink2']};
+const R=DATA.runs,F=DATA.months;
+const tip=$('tip');
+function showTip(t,x,y){tip.textContent=t;tip.style.opacity=1;const w=tip.offsetWidth,h=tip.offsetHeight;tip.style.left=Math.max(8,Math.min(innerWidth-w-8,x-w/2))+'px';tip.style.top=(y-h-14<8?y+18:y-h-14)+'px'}
+const hideTip=()=>tip.style.opacity=0;
+function monthsBetween(a,b){const o=[];let[y,m]=a.split('-').map(Number);for(;;){const k=y+'-'+String(m).padStart(2,'0');o.push(k);if(k===b)return o;if(++m>12){m=1;y++}}}
+const LAST=R[R.length-1].s.slice(0,7);
+const M={};
+monthsBetween('2020-07',LAST).forEach(m=>{const g=R.filter(r=>r.s.startsWith(m)),p=g.filter(r=>r.km>=1),h=p.filter(r=>r.hr),c=p.filter(r=>r.cad),b=g.filter(r=>r.b5).map(r=>r.b5);
+M[m]={n:g.length,km:sum(g.map(r=>r.km)),pace:p.length?sum(p.map(r=>r.min))*60/sum(p.map(r=>r.km)):null,hr:h.length?sum(h.map(r=>r.hr*r.min))/sum(h.map(r=>r.min)):null,cad:c.length?sum(c.map(r=>r.cad*r.min))/sum(c.map(r=>r.min)):null,b5:b.length?Math.min(...b):null,long:g.filter(r=>r.km>=4.95).length}});
+function xLabels(ms,x,y,W){const step=Math.ceil(ms.length/(W/38));return ms.map((m,i)=>{const jan=m.endsWith('-01')||i===0;const t=(i%step===0)?`<text x="${x(i)}" y="${y}" text-anchor="middle">${+m.slice(5)}</text>`:'';return t+(jan?`<text x="${x(i)}" y="${y+16}" text-anchor="middle">${m.slice(0,4)}</text>`:'')}).join('')}
+function interact(svg,n,xy,text){let k=-1;const go=i=>{k=Math.max(0,Math.min(n-1,i));const b=svg.getBoundingClientRect(),p=xy(k);svg.querySelector('.cur').setAttribute('d',p[2]||'');showTip(text(k),b.left+p[0],b.top+p[1])};const off=()=>{svg.querySelector('.cur').setAttribute('d','');hideTip()};
+svg.onpointermove=e=>{const b=svg.getBoundingClientRect(),px=e.clientX-b.left,py=e.clientY-b.top;let bi=0,bd=1e9;for(let i=0;i<n;i++){const p=xy(i),d=Math.abs(p[0]-px)+(p[3]?Math.abs(p[1]-py):0);if(d<bd){bd=d;bi=i}}go(bi)};
+svg.onpointerleave=off;svg.onblur=off;svg.onkeydown=e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();go(k+(e.key==='ArrowRight'?1:-1))}}}
+function nice(lo,hi,step){return[Math.floor(lo/step)*step,Math.ceil(hi/step)*step]}
+function monthly(id,key,o){const el=$(id),ms=cur,W=el.clientWidth,H=230,L=46,Rr=10,T=20,B=40,v=ms.map(m=>M[m][key]);const ok=v.filter(q=>q!=null);
+let lo,hi;if(o.bar){lo=0;hi=nice(0,Math.max(...ok,o.step),o.step)[1]}else[lo,hi]=nice(Math.min(...ok),Math.max(...ok),o.step);if(lo===hi)hi+=o.step;
+const cw=(W-L-Rr)/ms.length,x=i=>L+cw*(i+.5),y=q=>{const f=(q-lo)/(hi-lo);return T+(H-T-B)*(o.inv?f:1-f)};
+let s='';for(let q=lo;q<=hi+1e-9;q+=o.step)s+=`<line x1="${L}" x2="${W-Rr}" y1="${y(q)}" y2="${y(q)}" stroke="var(${o.bar&&q===0?'--axis':'--grid'})"/><text x="${L-8}" y="${y(q)+4}" text-anchor="end">${o.f(q)}</text>`;
+s+=xLabels(ms,x,H-B+18,W-L);
+if(o.bar){const w=Math.min(24,cw-2);v.forEach((q,i)=>{if(q){const t=y(q),r=Math.min(4,y(0)-t);s+=`<path d="M${x(i)-w/2} ${y(0)}V${t+r}q0 ${-r} ${r} ${-r}h${w-2*r}q${r} 0 ${r} ${r}V${y(0)}z" fill="var(--s1)"/>`}})}
+else{let d='',pen=0;v.forEach((q,i)=>{if(q==null){pen=0;return}d+=(pen?'L':'M')+x(i)+' '+y(q);pen=1});s+=`<path d="${d}" fill="none" stroke="var(--s1)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>`;v.forEach((q,i)=>{if(q!=null)s+=`<circle cx="${x(i)}" cy="${y(q)}" r="4" fill="var(--s1)" stroke="var(--card)" stroke-width="2"/>`})}
+let bi=-1;v.forEach((q,i)=>{if(q!=null&&(bi<0||(o.inv?q<v[bi]:q>v[bi])))bi=i});if(bi>=0&&o.best!==false)s+=`<text class="v" x="${Math.max(L+16,Math.min(W-26,x(bi)))}" y="${y(v[bi])-9}" text-anchor="middle">${o.f(v[bi])}</text>`;
+el.innerHTML=`<svg height="${H}" viewBox="0 0 ${W} ${H}" tabindex="0" role="img" aria-label="${esc(o.name)} 월별 그래프. 가장 좋은 달 ${bi>=0?ml(ms[bi])+' '+o.f(v[bi]):'없음'}. 자세한 값은 아래 월별 표에 있습니다."><path class="cur" stroke="var(--axis)" fill="none"/>${s}</svg>`;
+interact(el.firstChild,ms.length,i=>[x(i),v[i]==null?H/2:y(v[i]),`M${x(i)} ${T}V${H-B}`],i=>ml(ms[i])+'\n'+(v[i]==null?'기록 없음':o.name+' '+o.f(v[i])+(o.u||''))+'\n러닝 '+M[ms[i]].n+'회')}
+function fitness(){const el=$('fit'),W=el.clientWidth,small=W<640,H=370,L=46,Rr=10,T=24,B=88,E=R.filter(r=>r.adj),lo=340,hi=470,ms=F.map(f=>f.m),cw=(W-L-Rr)/ms.length,x=i=>L+cw*(i+.5),y=q=>T+(H-T-B)*(q-lo)/(hi-lo);
+let s='';F.forEach((f,i)=>{if(f.st!=='hold'&&f.st!=='flat')s+=`<rect x="${L+cw*i}" y="${T}" width="${cw}" height="${H-T-B}" fill="var(${ST[f.st][2]})" opacity=".14"/>`});
+for(let q=360;q<=460;q+=20)s+=`<line x1="${L}" x2="${W-Rr}" y1="${y(q)}" y2="${y(q)}" stroke="var(--grid)"/><text x="${L-8}" y="${y(q)+4}" text-anchor="end">${pf(q)}</text>`;
+E.forEach(r=>{const i=ms.indexOf(r.s.slice(0,7));if(i>=0)s+=`<circle cx="${L+cw*(i+(+r.s.slice(8,10)-.5)/31)}" cy="${y(Math.max(lo,Math.min(hi,r.adj)))}" r="3" fill="var(--ink2)" opacity=".4"/>`});
+let d='';F.forEach((f,i)=>{if(f.now)d+=(d?'L':'M')+x(i)+' '+y(f.now)});s+=`<path d="${d}" fill="none" stroke="var(--ink)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>`;
+let hiI=0,loI=0;F.forEach((f,i)=>{if(f.n>=4){if(!(F[hiI].n>=4)||f.now<F[hiI].now)hiI=i;if(!(F[loI].n>=4)||f.now>F[loI].now)loI=i}});
+F.forEach((f,i)=>{if(f.now)s+=`<circle cx="${x(i)}" cy="${y(f.now)}" r="6" fill="var(${ST[f.st][2]})" stroke="var(--card)" stroke-width="2"/>`});
+const lab=(i,t,dy,a='middle')=>`<text class="v" x="${a==='end'?W-Rr:x(i)}" y="${y(F[i].now)+dy}" text-anchor="${a}" stroke="var(--card)" stroke-width="4" paint-order="stroke">${t}</text>`;
+s+=lab(hiI,'최고 '+pf(F[hiI].now),-14)+lab(loI,'최저 '+pf(F[loI].now),24)+lab(F.length-1,'지금 '+pf(F[F.length-1].now),-14,'end');
+F.forEach((f,i)=>{const q=ST[f.st],yy=H-B+22;s+=`<text x="${x(i)}" y="${yy}" text-anchor="middle" style="fill:var(${q[3]});font-weight:700;font-size:14px">${q[0]}</text>`;if(!small)s+=`<text x="${x(i)}" y="${yy+17}" text-anchor="middle" style="fill:var(${q[3]})">${f.st==='hold'?'보류':q[1]}</text>`});
+s+=xLabels(ms,x,H-B+(small?42:60),W-L);
+el.innerHTML=`<svg height="${H}" viewBox="0 0 ${W} ${H}" tabindex="0" role="img" aria-label="월별 실력 지수. ${F.filter(f=>f.now).map(f=>ml(f.m)+' '+pf(f.now)+' '+ST[f.st][1]).join(', ')}"><path class="cur" stroke="var(--axis)" fill="none"/>${s}</svg>`;
+interact(el.firstChild,F.length,i=>[x(i),y(F[i].now||400),`M${x(i)} ${T}V${H-B}`],i=>{const f=F[i],g=f.gain==null?null:Math.round(f.gain);return ml(f.m)+'  '+ST[f.st][0]+' '+ST[f.st][1]+'\n실력 지수 '+pf(f.now)+' (최근 60일 '+f.n+'회)'+(g==null?'':'\n직전 60일보다 '+(g===0?'차이 없음':Math.abs(g)+'초 '+(g>0?'빨라짐':'느려짐')))+(f.st==='hold'?'\n비교할 기록이 4회 미만':'')})}
+function scatter(){const el=$('cSc'),W=el.clientWidth,H=330,L=50,Rr=14,T=16,B=48,G=[['2025','--s1'],['2026','--s2']],P=R.filter(r=>r.v&&+r.s.slice(5,7)>=9&&(r.s<'2027')).map(r=>({r,x:r.h,y:1000/r.v,g:r.s.slice(0,4)==='2025'?0:1})),x=q=>L+(W-L-Rr)*(q-130)/50,y=q=>T+(H-T-B)*(q-320)/160;
+let s='';for(let q=330;q<=480;q+=30)s+=`<line x1="${L}" x2="${W-Rr}" y1="${y(q)}" y2="${y(q)}" stroke="var(--grid)"/><text x="${L-8}" y="${y(q)+4}" text-anchor="end">${pf(q)}</text>`;for(let q=130;q<=180;q+=10)s+=`<text x="${x(q)}" y="${H-B+20}" text-anchor="middle">${q}</text>`;s+=`<text x="${(L+W-Rr)/2}" y="${H-8}" text-anchor="middle">평균 심박수 (bpm)</text>`;
+P.forEach(p=>{const a=x(p.x),b=y(Math.min(480,p.y)),c=`fill="var(${G[p.g][1]})" stroke="var(--card)" stroke-width="1.5"`;s+=p.g?`<path d="M${a} ${b-7}l7 7l-7 7l-7 -7z" ${c}/>`:`<circle cx="${a}" cy="${b}" r="5.5" ${c}/>`});
+$('scLeg').innerHTML=G.map((g,i)=>`<span><i style="background:var(${g[1]});${i?'border-radius:1px;transform:rotate(45deg)':''}"></i>${g[0]}년 9~12월 (${P.filter(p=>p.g===i).length}회)</span>`).join('');
+el.innerHTML=`<svg height="${H}" viewBox="0 0 ${W} ${H}" tabindex="0" role="img" aria-label="9월부터 12월까지 러닝의 평균 심박수와 페이스 비교. 2025년과 2026년 점이 같은 띠 위에 겹쳐 있습니다."><path class="cur" stroke="var(--ink)" stroke-width="2" fill="none"/>${s}</svg>`;
+interact(el.firstChild,P.length,i=>{const a=x(P[i].x),b=y(Math.min(480,P[i].y));return[a,b,`M${a-10} ${b}a10 10 0 1 0 20 0a10 10 0 1 0 -20 0`,1]},i=>{const p=P[i];return p.r.s.slice(0,10)+'\n'+pf(p.y)+'/km, 심박 '+Math.round(p.x)+'\n'+p.r.km.toFixed(2)+'km'})}
+const now=F[F.length-1],yr=F.find(f=>f.m===(+now.m.slice(0,4)-1)+now.m.slice(4)),best=F.filter(f=>f.n>=4).reduce((a,b)=>b.now<a.now?b:a),worst=F.filter(f=>f.n>=4).reduce((a,b)=>b.now>a.now?b:a);
+const dy=Math.round(now.now)-Math.round(yr.now),h=ST[now.st];
+$('hero').innerHTML=`<span style="color:var(${h[2]})">${h[0]}</span> ${h[1]}`;
+$('why').textContent=`1년 전과 ${dy===0?'같습니다':Math.abs(dy)+'초 '+(dy>0?'느리지만':'빠르지만')+' 평소 변동 폭 안입니다'}. ${ml(worst.m)}에 가장 낮았다가 가을부터 회복했습니다.`;
+$('stats').innerHTML=[['지금',now],['1년 전',yr],['최고였던 때',best],['가장 낮았던 때',worst]].map(([t,f])=>`<div class="rstat"><span>${t}</span><b>${pf(f.now)}</b><span>${ml(f.m)}</span></div>`).join('');
+const yk=y=>R.filter(r=>r.s.startsWith(y)),k6=yk('2026'),k5=yk('2025'),b5=R.filter(r=>r.b5).reduce((a,b)=>b.b5<a.b5?b:a),kmm=g=>sum(g.map(r=>r.km)),fall=y=>R.filter(r=>r.s>=y+'-09'&&r.s<y+'-13'),l=y=>yk(y).filter(r=>r.km>=4.95).length;
+$('kpis').innerHTML=[['2026년 달린 거리',kmm(k6).toFixed(0)+'km','2025년 '+kmm(k5).toFixed(0)+'km'],['최근 4개월 거리 (9~12월)',kmm(fall('2026')).toFixed(0)+'km','작년 같은 기간 '+kmm(fall('2025')).toFixed(0)+'km'],['5km 이상 러닝',l('2026')+'회','2025년 '+l('2025')+'회'],['5km 최고 기록',pf(b5.b5),b5.s.slice(0,10)]].map(k=>`<div class="card rstat"><span>${k[0]}</span><b>${k[1]}</b><span>${k[2]}</span></div>`).join('');
+$('range').textContent='기록 기간 '+`${R[0].s.slice(0,10)} ~ ${R[R.length-1].s.slice(0,10)}, 러닝 ${R.length}회, ${(kmm(R)+1e-6).toFixed(1)}km`;
+const RG=[['최근 12개월',monthsBetween('2026-01',LAST)],['2025년부터',monthsBetween('2025-01',LAST)],['2024년부터',monthsBetween('2024-04',LAST)]];let cur=RG[1][1];
+function charts(){monthly('cKm','km',{bar:1,step:20,f:q=>q%1?q.toFixed(1):q,name:'거리',u:'km'});monthly('cB5','b5',{inv:1,step:120,f:pf,name:'5km'});monthly('cPace','pace',{inv:1,step:30,f:pf,name:'평균 페이스',u:'/km'});monthly('cHr','hr',{step:5,f:q=>Math.round(q),name:'평균 심박수',u:'bpm',best:false});monthly('cLong','long',{bar:1,step:2,f:q=>q,name:'5km 이상',u:'회'});monthly('cCad','cad',{step:5,f:q=>Math.round(q),name:'케이던스',best:false})}
+$('seg').innerHTML=RG.map((r,i)=>`<button type="button" aria-pressed="${i===1}">${r[0]}</button>`).join('');[...$('seg').children].forEach((b,i)=>b.onclick=()=>{cur=RG[i][1];[...$('seg').children].forEach((q,j)=>q.setAttribute('aria-pressed',j===i));charts()});
+const n0=(q,f)=>q==null||q===''?'-':f(q),fm={};F.forEach(f=>fm[f.m]=f);
+$('tM').innerHTML='<thead><tr>'+['월','횟수','거리(km)','평균 페이스','평균 심박','케이던스','5km 최고','5km 이상','실력 지수','판정'].map(t=>`<th>${t}</th>`).join('')+'</tr></thead><tbody>'+Object.keys(M).filter(m=>M[m].n).reverse().map(m=>{const q=M[m],f=fm[m];return'<tr>'+[m,q.n,q.km.toFixed(1),n0(q.pace,pf),n0(q.hr,Math.round),n0(q.cad,Math.round),n0(q.b5,pf),q.long,f&&f.now?pf(f.now):'-',f?ST[f.st][0]+' '+ST[f.st][1]:'-'].map(t=>`<td>${t}</td>`).join('')+'</tr>'}).join('')+'</tbody>';
+$('notes').innerHTML=[`실력 지수는 3km 이상 뛴 실외 러닝 ${R.filter(r=>r.adj).length}회로 계산했습니다. 처음 5분과 1km당 8분 20초보다 느린 러닝은 제외하고, 심박과 거리 차이를 보정했습니다.`,'매달 말 기준 최근 60일과 그 직전 60일을 비교합니다. 차이가 10초 이상이고 평소 흔들리는 폭보다 크면 향상이나 하락, 아니면 유지로 표시합니다.','더위, 언덕, 컨디션은 보정하지 못했습니다. 7~8월 하락에는 더위가 섞였을 수 있습니다.',`${R.filter(r=>r.est).length}회는 운동 종류 정보가 없어서 케이던스와 속도로 러닝이라고 추정했습니다. 그중 ${R.filter(r=>r.flag).length}회는 확인이 필요합니다.`,'평균 페이스, 심박, 케이던스에서는 1km 미만 러닝을 제외했습니다. 실력 지수는 이 기록 안에서의 비교용이고, 의학적 평가나 실제 대회 예상 기록이 아닙니다.'].map(t=>`<li>${t}</li>`).join('');
+function all(){fitness();charts();scatter()}all();let tm;addEventListener('resize',()=>{clearTimeout(tm);tm=setTimeout(all,120)});
+</script>
+<script>
+(function(){
+  // Overflow menu: 항목 너비를 재서 헤더에 들어가는 만큼만 표시하고,
+  // 넘치는 항목만 햄버거 버튼 아래 목록으로 보냅니다.
+  // 너비가 바뀌면 다시 계산하고, 전부 들어가면 버튼을 숨깁니다.
+  var nav = document.querySelector('.nav');
+  var navIn = document.querySelector('.nav-in');
+  var navToggle = document.querySelector('.nav-toggle');
+  if (nav && navIn && navToggle) {
+    var navItems = Array.prototype.slice.call(
+      navIn.querySelectorAll('a.link, a.mail')
+    );
+    var setMenu = function(open){
+      nav.classList.toggle('open', open);
+      navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      navToggle.setAttribute('aria-label', open ? '메뉴 닫기' : '메뉴 열기');
+    };
+    var layoutNav = function(){
+      // 전부 제자리로 되돌린 뒤 자연 너비를 잽니다(같은 프레임 안에서
+      // 끝나므로 화면에 깜빡임은 없습니다).
+      navItems.forEach(function(a){ a.classList.remove('in-overflow'); });
+      nav.classList.remove('has-overflow');
+      var style = window.getComputedStyle(navIn);
+      var gap = parseFloat(style.columnGap) || 0;
+      var avail = navIn.clientWidth
+        - (parseFloat(style.paddingLeft) || 0)
+        - (parseFloat(style.paddingRight) || 0);
+      var widths = navItems.map(function(a){ return a.offsetWidth; });
+      var total = widths.reduce(function(sum, w){ return sum + w; }, 0)
+        + gap * (navItems.length - 1);
+      if (total <= avail) {
+        setMenu(false);
+        return;
+      }
+      nav.classList.add('has-overflow');
+      var toggleWidth = navToggle.offsetWidth || 44;
+      var visible = 0;
+      var used = 0;
+      for (var i = 0; i < navItems.length; i++) {
+        // i번째 항목까지 + 항목 사이 간격 + 햄버거 버튼이 들어가는지 확인
+        var candidate = used + widths[i]
+          + gap * visible + gap + toggleWidth;
+        if (candidate > avail) break;
+        used += widths[i];
+        visible++;
+      }
+      if (visible === 0) visible = 1; // 홈은 항상 표시
+      navItems.slice(visible).forEach(function(a){
+        a.classList.add('in-overflow');
+      });
+    };
+    navToggle.addEventListener('click', function(){
+      setMenu(!nav.classList.contains('open'));
+    });
+    nav.querySelectorAll('a').forEach(function(a){
+      a.addEventListener('click', function(){
+        setMenu(false);
+        // 홈을 비롯한 메뉴를 누르면 그 항목에 바로 활성 색상을 표시합니다.
+        // (이동한 메인 페이지에서는 홈·해당 섹션이 활성 상태로 표시됩니다.)
+        if (a.classList.contains('link')) {
+          nav.querySelectorAll('a.link').forEach(function(other){
+            var on = other === a;
+            other.classList.toggle('active', on);
+            if (on) other.setAttribute('aria-current', 'true');
+            else other.removeAttribute('aria-current');
+          });
+        }
+      });
+    });
+    document.addEventListener('keydown', function(e){
+      if (e.key === 'Escape' && nav.classList.contains('open')) {
+        setMenu(false);
+        navToggle.focus();
+      }
+    });
+    layoutNav();
+    window.addEventListener('resize', layoutNav);
+    window.addEventListener('orientationchange', layoutNav);
+    window.addEventListener('load', layoutNav);
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(layoutNav);
+    }
+  }
+
+})();
+</script>
+</body>
+</html>
